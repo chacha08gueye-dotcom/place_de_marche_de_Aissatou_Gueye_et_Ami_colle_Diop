@@ -1,11 +1,14 @@
+sn\isep\modele\Boutique.class
+sn\isep\modele\Produit.class
+sn\isep\modele\Administrateur.class
+sn\isep\modele\Panier.class
 sn\isep\App.class
 sn\isep\modele\Utilisateur.class
 sn\isep\modele\Vendeur.class
+sn\isep\modele\LignePanier.class
 sn\isep\modele\Offre.class
-sn\isep\modele\Boutique.class
-sn\isep\modele\Produit.class
+sn\isep\service\ClientService.class
 sn\isep\modele\Client.class
-sn\isep\modele\Administrateur.class
 sn\isep\modele\StatutBoutique.class
 sn\isep\modele\Categorie.class
 sn\isep\modele\EtatProduit.class
