@@ -2,6 +2,7 @@ C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\dao\BoutiqueDao.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\dao\ClientDao.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\modele\Administrateur.java
+C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\modele\AdresseLivraison.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\modele\Boutique.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\modele\Categorie.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\modele\Client.java
@@ -15,4 +16,5 @@ C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\modele\Vendeur.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\service\ClientService.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\TestConnexion.java
+C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\ui\MarketplaceFrame.java
 C:\Users\HP\place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop\src\main\java\sn\isep\util\Connexion.java

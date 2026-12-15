@@ -1,12 +1,69 @@
 package sn.isep.modele;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
 public class Client extends Utilisateur {
+ private final List<AdresseLivraison> adressesLivraison = new ArrayList<>();
 
  // Constructeur
  public Client(int id, String nom, String email,
  String motDePasseHash, String telephone) {
 
  super(id, nom, email, motDePasseHash, telephone);
+ }
+
+ public List<AdresseLivraison> getAdressesLivraison() {
+ return Collections.unmodifiableList(adressesLivraison);
+ }
+
+ public Optional<AdresseLivraison> getAdresseParDefaut() {
+ return adressesLivraison.stream()
+     .filter(AdresseLivraison::isParDefaut)
+     .findFirst();
+ }
+
+ public void ajouterAdresseLivraison(AdresseLivraison adresse) {
+ if (adresse == null) {
+  throw new IllegalArgumentException("L'adresse de livraison est obligatoire");
+ }
+ if (adressesLivraison.contains(adresse)) {
+  throw new IllegalArgumentException("Cette adresse est déjà ajoutée");
+ }
+
+ if (adressesLivraison.isEmpty() || adresse.isParDefaut()) {
+  definirAdresseParDefautInterne(adresse);
+ } else {
+  adresse.setParDefaut(false);
+ }
+ adressesLivraison.add(adresse);
+ }
+
+ public void definirAdresseParDefaut(AdresseLivraison adresse) {
+ if (adresse == null || !adressesLivraison.contains(adresse)) {
+  throw new IllegalArgumentException(
+      "L'adresse doit appartenir à ce client");
+ }
+ definirAdresseParDefautInterne(adresse);
+ }
+
+ public void retirerAdresseLivraison(AdresseLivraison adresse) {
+ if (!adressesLivraison.remove(adresse)) {
+  throw new IllegalArgumentException(
+      "L'adresse n'appartient pas à ce client");
+ }
+ if (adresse.isParDefaut() && !adressesLivraison.isEmpty()) {
+  definirAdresseParDefautInterne(adressesLivraison.get(0));
+ }
+ }
+
+ private void definirAdresseParDefautInterne(AdresseLivraison adresseDefaut) {
+ for (AdresseLivraison adresse : adressesLivraison) {
+  adresse.setParDefaut(adresse == adresseDefaut);
+ }
+ adresseDefaut.setParDefaut(true);
  }
 
  // Méthode pour afficher les informations du client

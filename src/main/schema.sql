@@ -12,6 +12,20 @@ CREATE TABLE IF NOT EXISTS utilisateur (
     role ENUM('CLIENT', 'VENDEUR', 'ADMIN') NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS adresse_livraison (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_id INT NOT NULL,
+    libelle VARCHAR(80) NOT NULL,
+    adresse VARCHAR(255) NOT NULL,
+    ville VARCHAR(100) NOT NULL,
+    telephone VARCHAR(20),
+    par_defaut BOOLEAN NOT NULL DEFAULT FALSE,
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_adresse_client (client_id),
+    CONSTRAINT fk_adresse_client FOREIGN KEY (client_id)
+        REFERENCES utilisateur(id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS boutique (
     id INT AUTO_INCREMENT PRIMARY KEY,
     vendeur_id INT NOT NULL,
