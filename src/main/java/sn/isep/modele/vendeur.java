@@ -6,7 +6,7 @@ public class Vendeur extends Utilisateur {
  public Vendeur(int id, String nom, String email,
  String motDePasseHash, String telephone) {
 
- super(id, nom, email, motDePasseHash, telephone);
+ super(id, nom, email, motDePasseHash, telephone, RoleUtilisateur.VENDEUR);
  }
 
  // Méthode pour afficher les informations du vendeur

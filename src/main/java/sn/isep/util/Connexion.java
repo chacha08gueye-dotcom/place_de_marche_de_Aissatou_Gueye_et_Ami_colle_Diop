@@ -13,19 +13,7 @@ public class Connexion {
 
   private static final String PASSWORD = "";
 
-  public static Connection obtenirConnexion() {
-
-    try {
-      Connection connexion = DriverManager.getConnection(
-          URL, USER, PASSWORD);
-
-      System.out.println("Connexion à MySQL réussie !");
-
-      return connexion;
-
-    } catch (SQLException e) {
-      System.out.println("Erreur de connexion : " + e.getMessage());
-      return null;
-    }
+  public static Connection obtenirConnexion() throws SQLException {
+    return DriverManager.getConnection(URL, USER, PASSWORD);
   }
 }

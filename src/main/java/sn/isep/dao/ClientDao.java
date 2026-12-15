@@ -20,18 +20,15 @@ public class ClientDao {
         + "(nom, prenom, email, mot_de_passe, telephone, role) "
         + "VALUES (?, '', ?, ?, ?, 'CLIENT')";
 
-    try (Connection cn = Connexion.obtenirConnexion();
-      PreparedStatement ps = cn.prepareStatement(sql)) {
+    try (Connection cn = Connexion.obtenirConnexion()) {
+      try (PreparedStatement ps = cn.prepareStatement(sql)) {
+        ps.setString(1, client.getNom());
+        ps.setString(2, client.getEmail());
+        ps.setString(3, client.getMotDePasseHash());
+        ps.setString(4, client.getTelephone());
 
-      if (cn == null) return false;
-
-      ps.setString(1, client.getNom());
-      ps.setString(2, client.getEmail());
-      ps.setString(3, client.getMotDePasseHash());
-      ps.setString(4, client.getTelephone());
-
-      return ps.executeUpdate() > 0;
-
+        return ps.executeUpdate() > 0;
+      }
     } catch (SQLException e) {
       System.out.println("Erreur ajout client : " + e.getMessage());
       return false;
@@ -45,8 +42,6 @@ public class ClientDao {
         + "WHERE id = ? AND role = 'CLIENT'";
 
     try (Connection cn = Connexion.obtenirConnexion()) {
-
-      if (cn == null) return null;
 
       try (PreparedStatement ps = cn.prepareStatement(sql)) {
         ps.setInt(1, id);
@@ -80,8 +75,6 @@ public class ClientDao {
     String sql = "SELECT * FROM utilisateur WHERE role = 'CLIENT'";
 
     try (Connection cn = Connexion.obtenirConnexion()) {
-
-      if (cn == null) return clients;
 
       try (PreparedStatement ps = cn.prepareStatement(sql);
         ResultSet rs = ps.executeQuery()) {

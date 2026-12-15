@@ -12,11 +12,38 @@ public class Client extends Utilisateur {
  public Client(int id, String nom, String email,
  String motDePasseHash, String telephone) {
 
- super(id, nom, email, motDePasseHash, telephone);
+ super(id, nom, email, motDePasseHash, telephone, RoleUtilisateur.CLIENT);
  }
 
  public List<AdresseLivraison> getAdressesLivraison() {
  return Collections.unmodifiableList(adressesLivraison);
+ }
+
+ public void remplacerAdressesLivraison(List<AdresseLivraison> adresses) {
+ if (adresses == null) {
+  throw new IllegalArgumentException("La liste d'adresses est obligatoire");
+ }
+
+ int nombreAdressesParDefaut = 0;
+ for (AdresseLivraison adresse : adresses) {
+  if (adresse == null) {
+   throw new IllegalArgumentException("Une adresse ne peut pas être vide");
+  }
+  if (adresse.isParDefaut()) {
+   nombreAdressesParDefaut++;
+  }
+ }
+ if (nombreAdressesParDefaut > 1) {
+  throw new IllegalArgumentException(
+      "Un client ne peut avoir qu'une adresse par défaut");
+ }
+
+ adressesLivraison.clear();
+ adressesLivraison.addAll(adresses);
+
+ if (getAdresseParDefaut().isEmpty() && !adressesLivraison.isEmpty()) {
+  adressesLivraison.get(0).setParDefaut(true);
+ }
  }
 
  public Optional<AdresseLivraison> getAdresseParDefaut() {

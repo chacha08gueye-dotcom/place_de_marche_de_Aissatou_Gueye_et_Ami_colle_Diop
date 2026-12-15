@@ -1,6 +1,6 @@
 package sn.isep.modele;
 
-public class Utilisateur {
+public abstract class Utilisateur {
 
     // Les attributs de l'utilisateur
 
@@ -9,17 +9,19 @@ public class Utilisateur {
     private String email;
     private String motDePasseHash;
     private String telephone;
+    private final RoleUtilisateur role;
 
      // Constructeur
     
 
-    public Utilisateur(int id, String nom, String email,
-String motDePasseHash, String telephone) {
+    protected Utilisateur(int id, String nom, String email,
+String motDePasseHash, String telephone, RoleUtilisateur role) {
  this.id = id;
  this.nom = nom;
  this.email = email;
  this.motDePasseHash = motDePasseHash;
  this.telephone = telephone;
+ this.role = role;
  }
 
  // Getters
@@ -50,6 +52,10 @@ String motDePasseHash, String telephone) {
 
     public String getTelephone() {
  return telephone;
+ }
+
+    public RoleUtilisateur getRole() {
+ return role;
  }
 
     // Setters

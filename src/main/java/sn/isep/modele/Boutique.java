@@ -1,5 +1,7 @@
 package sn.isep.modele;
 
+import java.util.Objects;
+
 public class Boutique {
 
  // Attributs
@@ -14,11 +16,24 @@ public class Boutique {
  public Boutique(int id, Vendeur vendeur, String nom,
  String description, String coordonneesReversement) {
 
+ if (id < 0) {
+  throw new IllegalArgumentException("L'identifiant ne peut pas être négatif");
+ }
+ if (vendeur == null) {
+  throw new IllegalArgumentException("Le vendeur est obligatoire");
+ }
+ if (nom == null || nom.isBlank()) {
+  throw new IllegalArgumentException("Le nom de la boutique est obligatoire");
+ }
+ if (coordonneesReversement == null || coordonneesReversement.isBlank()) {
+  throw new IllegalArgumentException(
+      "Les coordonnées de reversement sont obligatoires");
+ }
  this.id = id;
  this.vendeur = vendeur;
- this.nom = nom;
+ this.nom = nom.trim();
  this.description = description;
- this.coordonneesReversement = coordonneesReversement;
+ this.coordonneesReversement = coordonneesReversement.trim();
  this.statut = StatutBoutique.EN_ATTENTE;
  }
  // Getters
@@ -59,6 +74,6 @@ public class Boutique {
  }
 
  public void setStatut(StatutBoutique statut) {
- this.statut = statut;
+ this.statut = Objects.requireNonNull(statut);
  }
 }

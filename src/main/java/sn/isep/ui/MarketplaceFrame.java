@@ -18,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -42,6 +43,7 @@ import sn.isep.modele.Offre;
 import sn.isep.modele.Panier;
 import sn.isep.modele.Produit;
 import sn.isep.modele.Vendeur;
+import sn.isep.service.CompteService;
 import sn.isep.service.ClientService;
 
 public class MarketplaceFrame extends JFrame {
@@ -53,8 +55,8 @@ public class MarketplaceFrame extends JFrame {
     private static final String ALL_CATEGORIES = "Tout le catalogue";
 
     private final List<Offre> offres = creerOffresExemple();
-    private final ClientService clientService =
-            new ClientService(new Panier(new Client(0, "Visiteur", "", "", "")));
+    private final ClientService clientService;
+    private final CompteService compteService;
     private final JPanel grilleProduits = new JPanel(new GridLayout(0, 3, 16, 16));
     private final Map<String, JButton> boutonsCategorie = new LinkedHashMap<>();
     private final JTextField recherche = new JTextField();
@@ -62,7 +64,18 @@ public class MarketplaceFrame extends JFrame {
     private String categorieActive = ALL_CATEGORIES;
 
     public MarketplaceFrame() {
+        this(new Client(0, "Visiteur", "", "", ""), null);
+    }
+
+    public MarketplaceFrame(Client client) {
+        this(client, null);
+    }
+
+    public MarketplaceFrame(Client client, CompteService compteService) {
         super("Teranga Market");
+        this.clientService = new ClientService(
+                new Panier(Objects.requireNonNull(client)));
+        this.compteService = compteService;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(980, 650));
         setSize(1280, 820);
@@ -239,10 +252,21 @@ public class MarketplaceFrame extends JFrame {
         boutonPanier.setBorder(new EmptyBorder(12, 17, 12, 17));
         boutonPanier.addActionListener(event -> ouvrirPanier());
         actions.add(recherche);
+        if (compteService != null) {
+            JButton deconnexion = new JButton("Déconnexion");
+            deconnexion.addActionListener(event -> deconnecter());
+            actions.add(deconnexion);
+        }
         actions.add(boutonPanier);
         entete.add(actions, BorderLayout.EAST);
         actualiserCompteurPanier();
         return entete;
+    }
+
+    private void deconnecter() {
+        compteService.deconnecter();
+        dispose();
+        new ConnexionFrame(compteService).setVisible(true);
     }
 
     private JPanel creerBanniere() {

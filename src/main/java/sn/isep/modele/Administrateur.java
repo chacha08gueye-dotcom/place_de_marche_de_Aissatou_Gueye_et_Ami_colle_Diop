@@ -5,7 +5,7 @@ public class Administrateur extends Utilisateur {
  // Constructeur
  public Administrateur(int id, String nom, String email,
  String motDePasseHash, String telephone) {
- super(id, nom, email, motDePasseHash, telephone);
+ super(id, nom, email, motDePasseHash, telephone, RoleUtilisateur.ADMIN);
  }
 
  // Afficher les informations

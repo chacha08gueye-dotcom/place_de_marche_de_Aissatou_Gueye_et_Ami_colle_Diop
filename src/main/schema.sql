@@ -20,8 +20,12 @@ CREATE TABLE IF NOT EXISTS adresse_livraison (
     ville VARCHAR(100) NOT NULL,
     telephone VARCHAR(20),
     par_defaut BOOLEAN NOT NULL DEFAULT FALSE,
+    client_id_defaut INT GENERATED ALWAYS AS (
+        CASE WHEN par_defaut THEN client_id ELSE NULL END
+    ) STORED,
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_adresse_client (client_id),
+    UNIQUE KEY uq_adresse_client_defaut (client_id_defaut),
     CONSTRAINT fk_adresse_client FOREIGN KEY (client_id)
         REFERENCES utilisateur(id) ON DELETE CASCADE
 );
@@ -31,7 +35,7 @@ CREATE TABLE IF NOT EXISTS boutique (
     vendeur_id INT NOT NULL,
     nom VARCHAR(100) NOT NULL,
     description TEXT,
-    adresse VARCHAR(255),
+    coordonnees_reversement VARCHAR(255) NOT NULL,
     statut ENUM('EN_ATTENTE', 'VALIDE', 'SUSPENDU') NOT NULL DEFAULT 'EN_ATTENTE',
     date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_boutique_vendeur FOREIGN KEY (vendeur_id)
