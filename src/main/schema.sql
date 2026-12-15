@@ -2,8 +2,17 @@ CREATE DATABASE IF NOT EXISTS place_de_marche;
 
 USE place_de_marche;
 
-CREATE TABLE IF NOT EXISTS boutique ( id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(100) NOT NULL, description TEXT,
- adresse VARCHAR(255), date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS boutique (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    vendeur_id INT NOT NULL,
+    nom VARCHAR(100) NOT NULL,
+    description TEXT,
+    adresse VARCHAR(255),
+    statut ENUM('EN_ATTENTE', 'VALIDE', 'SUSPENDU') NOT NULL DEFAULT 'EN_ATTENTE',
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_boutique_vendeur FOREIGN KEY (vendeur_id)
+        REFERENCES utilisateur(id)
+);
 
 CREATE TABLE IF NOT EXISTS utilisateur (
     id INT AUTO_INCREMENT PRIMARY KEY,
