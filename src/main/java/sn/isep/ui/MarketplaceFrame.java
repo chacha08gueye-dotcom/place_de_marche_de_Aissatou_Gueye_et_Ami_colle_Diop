@@ -641,7 +641,7 @@ public class MarketplaceFrame extends JFrame {
             String icone, String prix) {
         Vendeur vendeur = new Vendeur(id, boutiqueNom, "", "", "");
         Boutique boutique = new Boutique(id, vendeur, boutiqueNom,
-                "Produits sélectionnés localement", "");
+                "Produits sélectionnés localement", "Wave : 78 675 9 75");
         Categorie categorie = new Categorie(id, categorieNom, "");
         Produit produit = new Produit(id, nom, description, boutiqueNom, categorie);
         produit.ajouterAttribut("icone", icone);
