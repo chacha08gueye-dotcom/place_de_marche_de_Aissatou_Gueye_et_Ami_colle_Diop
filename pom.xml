@@ -75,5 +75,15 @@
         </plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <configuration>
+          <mainClass>sn.isep.App</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

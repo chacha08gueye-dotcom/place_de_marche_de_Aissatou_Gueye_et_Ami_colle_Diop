@@ -1,13 +1,10 @@
 package sn.isep;
 
-/**
- * Hello world!
- *
- */
-public class App 
-{
-    public static void main( String[] args )
-    {
-        System.out.println( "Hello World!" );
+import javax.swing.SwingUtilities;
+import sn.isep.ui.MarketplaceFrame;
+
+public class App {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new MarketplaceFrame().setVisible(true));
     }
 }
