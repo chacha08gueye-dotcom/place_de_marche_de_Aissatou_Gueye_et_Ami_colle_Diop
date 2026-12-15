@@ -1,4 +1,6 @@
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\App.java
+C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\dao\BoutiqueDao.java
+C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\dao\ClientDao.java
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\modele\Administrateur.java
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\modele\Boutique.java
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\modele\Categorie.java
@@ -12,3 +14,5 @@ C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\modele\StatutBoutique.
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\modele\Utilisateur.java
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\modele\Vendeur.java
 C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\service\ClientService.java
+C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\TestConnexion.java
+C:\Users\hp\Desktop\place-de-marche\src\main\java\sn\isep\util\Connexion.java

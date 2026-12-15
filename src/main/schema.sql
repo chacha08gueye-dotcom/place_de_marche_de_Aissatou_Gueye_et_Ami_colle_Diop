@@ -1,0 +1,16 @@
+CREATE DATABASE IF NOT EXISTS place_de_marche;
+
+USE place_de_marche;
+
+CREATE TABLE IF NOT EXISTS boutique ( id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(100) NOT NULL, description TEXT,
+ adresse VARCHAR(255), date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+
+CREATE TABLE IF NOT EXISTS utilisateur (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100),
+    email VARCHAR(150) NOT NULL UNIQUE,
+    mot_de_passe VARCHAR(255) NOT NULL,
+    telephone VARCHAR(20),
+    role ENUM('CLIENT', 'VENDEUR', 'ADMIN') NOT NULL
+);
