@@ -18,8 +18,8 @@ public class CompteDaoJdbc implements CompteDao {
     public Client creerClient(String nom, String email, String motDePasseHash,
             String telephone) throws SQLException {
         String sql = "INSERT INTO utilisateur "
-                + "(nom, email, mot_de_passe, telephone, role) "
-                + "VALUES (?, ?, ?, ?, 'CLIENT')";
+                + "(nom, email, mot_de_passe, telephone, role, solde) "
+                + "VALUES (?, ?, ?, ?, 'CLIENT', 100000)";
 
         try (Connection cn = Connexion.obtenirConnexion();
                 PreparedStatement ps = cn.prepareStatement(
@@ -36,7 +36,8 @@ public class CompteDaoJdbc implements CompteDao {
                             "La base n'a pas retourné l'identifiant du client.");
                 }
                 return new Client(keys.getInt(1), nom, email,
-                        motDePasseHash, telephone);
+                        motDePasseHash, telephone,
+                        new java.math.BigDecimal("100000"));
             }
         }
     }
@@ -44,7 +45,7 @@ public class CompteDaoJdbc implements CompteDao {
     @Override
     public Optional<Utilisateur> trouverParEmail(String email)
             throws SQLException {
-        String sql = "SELECT id, nom, email, mot_de_passe, telephone, role "
+        String sql = "SELECT id, nom, email, mot_de_passe, telephone, role, solde "
                 + "FROM utilisateur WHERE email = ?";
 
         try (Connection cn = Connexion.obtenirConnexion();
@@ -69,7 +70,8 @@ public class CompteDaoJdbc implements CompteDao {
 
         switch (role) {
             case CLIENT:
-                return new Client(id, nom, email, hash, telephone);
+                return new Client(id, nom, email, hash, telephone,
+                        rs.getBigDecimal("solde"));
             case VENDEUR:
                 return new Vendeur(id, nom, email, hash, telephone);
             case ADMIN:

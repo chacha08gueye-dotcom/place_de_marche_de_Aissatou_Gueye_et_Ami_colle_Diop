@@ -54,7 +54,8 @@ public class ClientDao {
               rs.getString("nom"),
               rs.getString("email"),
               rs.getString("mot_de_passe"),
-              rs.getString("telephone")
+              rs.getString("telephone"),
+              rs.getBigDecimal("solde")
             );
           }
         }
@@ -85,7 +86,8 @@ public class ClientDao {
             rs.getString("nom"),
             rs.getString("email"),
             rs.getString("mot_de_passe"),
-            rs.getString("telephone")
+            rs.getString("telephone"),
+            rs.getBigDecimal("solde")
           );
 
           clients.add(client);

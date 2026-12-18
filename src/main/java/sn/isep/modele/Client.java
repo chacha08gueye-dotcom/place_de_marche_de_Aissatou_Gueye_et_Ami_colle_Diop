@@ -1,5 +1,6 @@
 package sn.isep.modele;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -7,12 +8,31 @@ import java.util.Optional;
 
 public class Client extends Utilisateur {
  private final List<AdresseLivraison> adressesLivraison = new ArrayList<>();
+ private BigDecimal solde;
 
  // Constructeur
  public Client(int id, String nom, String email,
  String motDePasseHash, String telephone) {
+ this(id, nom, email, motDePasseHash, telephone,
+         new BigDecimal("100000"));
+ }
 
+ public Client(int id, String nom, String email,
+ String motDePasseHash, String telephone, BigDecimal solde) {
  super(id, nom, email, motDePasseHash, telephone, RoleUtilisateur.CLIENT);
+ this.solde = solde == null || solde.signum() < 0
+         ? BigDecimal.ZERO : solde;
+ }
+
+ public BigDecimal getSolde() {
+  return solde;
+ }
+
+ public void setSolde(BigDecimal solde) {
+  if (solde == null || solde.signum() < 0) {
+   throw new IllegalArgumentException("Le solde ne peut pas être négatif");
+  }
+  this.solde = solde;
  }
 
  public List<AdresseLivraison> getAdressesLivraison() {
