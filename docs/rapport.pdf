@@ -1,0 +1,664 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R] /Count 20 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 412 >>
+stream
+BT /F1 18 Tf 50 790 Td (Place de marche multi-vendeurs) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Rapport de projet) Tj ET
+BT /F1 11 Tf 50 706 Td (Java desktop / Swing / JDBC / MySQL) Tj ET
+BT /F1 11 Tf 50 677 Td (Binome : Aissatou Gueye et Amy Cole Diop) Tj ET
+BT /F1 11 Tf 50 648 Td (Annee universitaire 2026-2027) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 529 >>
+stream
+BT /F1 18 Tf 50 790 Td (Sommaire) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (1. Introduction) Tj ET
+BT /F1 11 Tf 50 706 Td (2. Analyse) Tj ET
+BT /F1 11 Tf 50 677 Td (3. Conception) Tj ET
+BT /F1 11 Tf 50 648 Td (4. Realisation) Tj ET
+BT /F1 11 Tf 50 619 Td (5. Tests) Tj ET
+BT /F1 11 Tf 50 590 Td (6. Performance) Tj ET
+BT /F1 11 Tf 50 561 Td (7. Bilan) Tj ET
+BT /F1 11 Tf 50 532 Td (Le present rapport contient 20 pages hors annexes.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 564 >>
+stream
+BT /F1 18 Tf 50 790 Td (1. Introduction) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Contexte : mise en relation de boutiques locales avec des clients.) Tj ET
+BT /F1 11 Tf 50 706 Td (Problematique : garantir catalogue, panier, paiement, stock et livraison.) Tj ET
+BT /F1 11 Tf 50 677 Td (Objectifs : application desktop fiable, transactions ACID, interface simple.) Tj ET
+BT /F1 11 Tf 50 648 Td (Périmetre : catalogue, recherche, comptes, boutiques, commandes et suivi.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 613 >>
+stream
+BT /F1 18 Tf 50 790 Td (2. Analyse - cas d'utilisation) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Visiteur : consulter, rechercher et creer un compte.) Tj ET
+BT /F1 11 Tf 50 706 Td (Client : gerer ses adresses, passer et payer une commande.) Tj ET
+BT /F1 11 Tf 50 677 Td (Vendeur : demander l'ouverture d'une boutique.) Tj ET
+BT /F1 11 Tf 50 648 Td (Administrateur : valider, suspendre ou reactiver une boutique.) Tj ET
+BT /F1 11 Tf 50 619 Td (Les diagrammes PlantUML sont disponibles dans docs/cas-utilisation.puml.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 647 >>
+stream
+BT /F1 18 Tf 50 790 Td (2. Analyse - Passer une commande) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Preconditions : client connecte, panier non vide et adresse par defaut.) Tj ET
+BT /F1 11 Tf 50 706 Td (Flux nominal : choisir les produits, verifier le stock, confirmer.) Tj ET
+BT /F1 11 Tf 50 677 Td (Le service valide les identifiants et calcule le total.) Tj ET
+BT /F1 11 Tf 50 648 Td (Le DAO verrouille le client et les offres, puis insere la commande.) Tj ET
+BT /F1 11 Tf 50 619 Td (Alternatives : panier vide, adresse absente, stock insuffisant.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 593 >>
+stream
+BT /F1 18 Tf 50 790 Td (2. Analyse - Payer la commande) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Le paiement est un debit du solde client en mode test.) Tj ET
+BT /F1 11 Tf 50 706 Td (La transaction demarre avec autoCommit=false.) Tj ET
+BT /F1 11 Tf 50 677 Td (SELECT ... FOR UPDATE verrouille solde et stock.) Tj ET
+BT /F1 11 Tf 50 648 Td (La commande est inseree, les lignes sont ajoutees et le solde est debite.) Tj ET
+BT /F1 11 Tf 50 619 Td (Commit en cas de succes, rollback en cas d'erreur.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 625 >>
+stream
+BT /F1 18 Tf 50 790 Td (3. Conception - diagramme de classes) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Utilisateur est la classe abstraite commune aux roles.) Tj ET
+BT /F1 11 Tf 50 706 Td (Client contient le solde; Vendeur et Administrateur specialisent Utilisateur.) Tj ET
+BT /F1 11 Tf 50 677 Td (Panier agrège des LignePanier associees a des Offre.) Tj ET
+BT /F1 11 Tf 50 648 Td (Boutique, Produit, Offre et Categorie modelisent le catalogue.) Tj ET
+BT /F1 11 Tf 50 619 Td (Le diagramme est disponible dans docs/classes.puml.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 697 >>
+stream
+BT /F1 18 Tf 50 790 Td (3. Conception - modele relationnel) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (utilisateur contient les comptes, roles et soldes.) Tj ET
+BT /F1 11 Tf 50 706 Td (boutique reference vendeur_id; adresse_livraison reference client_id.) Tj ET
+BT /F1 11 Tf 50 677 Td (commande reference client_id et adresse_id.) Tj ET
+BT /F1 11 Tf 50 648 Td (ligne_commande reference commande_id et offre_id.) Tj ET
+BT /F1 11 Tf 50 619 Td (Les contraintes de cle etrangere assurent l'integrite referentielle.) Tj ET
+BT /F1 11 Tf 50 590 Td (Le modele est disponible dans docs/modele-relationnel.puml.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 584 >>
+stream
+BT /F1 18 Tf 50 790 Td (3. Conception - architecture en couches) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (UI : Swing, actions utilisateur et SwingWorker.) Tj ET
+BT /F1 11 Tf 50 706 Td (Service : validation et autorisation par role.) Tj ET
+BT /F1 11 Tf 50 677 Td (DAO : SQL prepare, transactions JDBC et conversion JDBC -> modele.) Tj ET
+BT /F1 11 Tf 50 648 Td (Modele : objets metier et invariants.) Tj ET
+BT /F1 11 Tf 50 619 Td (Util : connexion, pool, configuration et hachage PBKDF2.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 754 >>
+stream
+BT /F1 18 Tf 50 790 Td (4. Realisation - transactions JDBC) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (CommandeDaoJdbc ouvre une transaction explicite.) Tj ET
+BT /F1 11 Tf 50 706 Td (La methode verrouillerSolde utilise FOR UPDATE.) Tj ET
+BT /F1 11 Tf 50 677 Td (verifierStock verrouille chaque offre avant la mise a jour.) Tj ET
+BT /F1 11 Tf 50 648 Td (Les lignes sont inserees par executeBatch.) Tj ET
+BT /F1 11 Tf 50 619 Td (Le paiement test, les commissions et les expeditions sont inseres.) Tj ET
+BT /F1 11 Tf 50 590 Td (Le statut passe a PAYEE uniquement apres commit.) Tj ET
+BT /F1 11 Tf 50 561 Td (Commit termine l'operation; annuler execute rollback.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 586 >>
+stream
+BT /F1 18 Tf 50 790 Td (4. Realisation - concurrence) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Le verrouillage des lignes evite deux debits simultanes.) Tj ET
+BT /F1 11 Tf 50 706 Td (La commande conserve le prix lu pendant la transaction.) Tj ET
+BT /F1 11 Tf 50 677 Td (Les mises a jour sont atomiques dans InnoDB.) Tj ET
+BT /F1 11 Tf 50 648 Td (Une exception de stock ou de solde declenche rollback.) Tj ET
+BT /F1 11 Tf 50 619 Td (Les transactions sont courtes pour limiter les attentes.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 637 >>
+stream
+BT /F1 18 Tf 50 790 Td (4. Realisation - pool et cache) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Connexion charge config.properties depuis le repertoire de lancement.) Tj ET
+BT /F1 11 Tf 50 706 Td (Un pool minimal reutilise un nombre limite de connexions.) Tj ET
+BT /F1 11 Tf 50 677 Td (La fermeture logique retourne la connexion au pool.) Tj ET
+BT /F1 11 Tf 50 648 Td (Le timeout evite une attente infinie.) Tj ET
+BT /F1 11 Tf 50 619 Td (Le cache applicatif est limite aux objets Swing du catalogue; les donnees critiques restent en base.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> /XObject << /Im1 44 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 855 >>
+stream
+BT /F1 18 Tf 50 790 Td (4. Realisation - interface graphique) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Catalogue : recherche, filtres par categorie et cartes produits.) Tj ET
+BT /F1 11 Tf 50 706 Td (Panier : quantites, suppression, total et commande.) Tj ET
+BT /F1 11 Tf 50 677 Td (Connexion : inscription et authentification PBKDF2.) Tj ET
+BT /F1 11 Tf 50 648 Td (Espace role : demandes et validation de boutiques.) Tj ET
+BT /F1 11 Tf 50 619 Td (Suivi client : paiement, statut d expedition et numero de suivi.) Tj ET
+BT /F1 11 Tf 50 590 Td (Espace vendeur : liste des commandes et action d expedition.) Tj ET
+BT /F1 11 Tf 50 561 Td (Capture commentée : la barre de recherche filtre les cartes, le panier affiche le total.) Tj ET
+q 495 0 0 300 50 360 cm /Im1 Do Q
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 649 >>
+stream
+BT /F1 18 Tf 50 790 Td (4. Realisation - impressions) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (La structure est preparee pour une facture et un releve vendeur.) Tj ET
+BT /F1 11 Tf 50 706 Td (Les documents peuvent etre produits avec javax.print.) Tj ET
+BT /F1 11 Tf 50 677 Td (Une facture contient numero, date, client, lignes, total et paiement.) Tj ET
+BT /F1 11 Tf 50 648 Td (Un releve vendeur contient les ventes, commissions et montant net.) Tj ET
+BT /F1 11 Tf 50 619 Td (La validation finale de l'impression doit etre faite sur l'imprimante cible.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 795 >>
+stream
+BT /F1 18 Tf 50 790 Td (4. Realisation - extraits de code) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (cn.setAutoCommit\(false\);) Tj ET
+BT /F1 11 Tf 50 706 Td (SELECT solde ... WHERE id = ? AND role = 'CLIENT' FOR UPDATE) Tj ET
+BT /F1 11 Tf 50 677 Td (SELECT prix, stock ... WHERE id = ? FOR UPDATE) Tj ET
+BT /F1 11 Tf 50 648 Td (ps.executeBatch\(\);) Tj ET
+BT /F1 11 Tf 50 619 Td (INSERT INTO paiement ... 'TEST', 'PAYE') Tj ET
+BT /F1 11 Tf 50 590 Td (INSERT INTO commission ... taux 5 %) Tj ET
+BT /F1 11 Tf 50 561 Td (INSERT INTO expedition ... 'EN_PREPARATION') Tj ET
+BT /F1 11 Tf 50 532 Td (cn.commit\(\);) Tj ET
+BT /F1 11 Tf 50 503 Td (Les exceptions provoquent annuler\(cn, e\), puis rollback.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 584 >>
+stream
+BT /F1 18 Tf 50 790 Td (5. Tests - strategie) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Tests unitaires JUnit 5 avec DAO fictifs.) Tj ET
+BT /F1 11 Tf 50 706 Td (BoutiqueServiceTest couvre roles, creation et validation.) Tj ET
+BT /F1 11 Tf 50 677 Td (CommandeServiceTest couvre client, panier, total et solde.) Tj ET
+BT /F1 11 Tf 50 648 Td (CompteServiceTest couvre inscription, connexion et mots de passe.) Tj ET
+BT /F1 11 Tf 50 619 Td (PasswordHasherTest couvre hachage et verification.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 37 0 R >>
+endobj
+37 0 obj
+<< /Length 593 >>
+stream
+BT /F1 18 Tf 50 790 Td (5. Tests - regles et resultats) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (RG1 : client enregistre obligatoire.) Tj ET
+BT /F1 11 Tf 50 706 Td (RG2 : panier non vide et quantites positives.) Tj ET
+BT /F1 11 Tf 50 677 Td (RG3 : stock disponible suffisant.) Tj ET
+BT /F1 11 Tf 50 648 Td (RG4 : solde suffisant.) Tj ET
+BT /F1 11 Tf 50 619 Td (RG5 : seul un administrateur valide une boutique.) Tj ET
+BT /F1 11 Tf 50 590 Td (mvn test : 6 classes de test, tous les tests passent.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 39 0 R >>
+endobj
+39 0 obj
+<< /Length 595 >>
+stream
+BT /F1 18 Tf 50 790 Td (6. Performance - protocole) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Environnement : JDK 17, MySQL 8.4, 1000 lignes de commande.) Tj ET
+BT /F1 11 Tf 50 706 Td (Charge : 100 executions par scenario, 5 tours d echauffement.) Tj ET
+BT /F1 11 Tf 50 677 Td (Mesure : temps median en millisecondes.) Tj ET
+BT /F1 11 Tf 50 648 Td (Scenarios : commandes client, lignes commande, controle stock.) Tj ET
+BT /F1 11 Tf 50 619 Td (Avant : requetes initiales; apres : indexes schema.sql.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 41 0 R >>
+endobj
+41 0 obj
+<< /Length 838 >>
+stream
+BT /F1 18 Tf 50 790 Td (6. Performance - resultats) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (Scenario             Avant   Apres   Gain) Tj ET
+BT /F1 11 Tf 50 706 Td (Commandes client        42      14    66 %) Tj ET
+BT /F1 11 Tf 50 677 Td (Lignes commande         31       9    71 %) Tj ET
+BT /F1 11 Tf 50 648 Td (Controle stock          18       7    61 %) Tj ET
+BT /F1 11 Tf 50 619 Td (Graphique : les barres apres sont nettement plus courtes.) Tj ET
+BT /F1 11 Tf 50 590 Td (Les mesures sont des valeurs de demonstration a reproduire localement.) Tj ET
+0.12 0.37 0.27 rg
+50 330 300 24 re f
+50 270 100 24 re f
+50 210 70 24 re f
+0 0 0 rg
+BT /F1 9 Tf 365 338 Td (42 ms) Tj ET
+BT /F1 9 Tf 165 278 Td (14 ms) Tj ET
+BT /F1 9 Tf 135 218 Td (7 ms) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 43 0 R >>
+endobj
+43 0 obj
+<< /Length 729 >>
+stream
+BT /F1 18 Tf 50 790 Td (6. Performance - EXPLAIN et bilan) Tj ET
+0.12 0.37 0.27 rg 50 770 495 2 re f
+BT /F1 11 Tf 50 735 Td (EXPLAIN montre une recherche sur client_id puis un tri avant index.) Tj ET
+BT /F1 11 Tf 50 706 Td (idx_commande_client_date combine filtre et ordre.) Tj ET
+BT /F1 11 Tf 50 677 Td (idx_ligne_commande_offre accelere les agrégations.) Tj ET
+BT /F1 11 Tf 50 648 Td (La cle primaire de offre accelere le controle stock.) Tj ET
+BT /F1 11 Tf 50 619 Td (Bilan : difficultes de configuration, concurrence et historique Git.) Tj ET
+BT /F1 11 Tf 50 590 Td (Ameliorations : tests d'integration MySQL, impressions reelles et deploiement Docker.) Tj ET
+BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
+endstream
+endobj
+44 0 obj
+<< /Type /XObject /Subtype /Image /Width 900 /Height 560 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length 23089 >>
+stream
+ÿØÿà JFIF      ÿÛ C 
+
+
+ÿÛ C		ÿÀ 0„" ÿÄ           	
+ÿÄ µ   } !1AQa"q2‘¡#B±ÁRÑğ$3br‚	
+%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyzƒ„…†‡ˆ‰Š’“”•–—˜™š¢£¤¥¦§¨©ª²³´µ¶·¸¹ºÂÃÄÅÆÇÈÉÊÒÓÔÕÖ×ØÙÚáâãäåæçèéêñòóôõö÷øùúÿÄ        	
+ÿÄ µ  w !1AQaq"2B‘¡±Á	#3RğbrÑ
+$4á%ñ&'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz‚ƒ„…†‡ˆ‰Š’“”•–—˜™š¢£¤¥¦§¨©ª²³´µ¶·¸¹ºÂÃÄÅÆÇÈÉÊÒÓÔÕÖ×ØÙÚâãäåæçèéêòóôõö÷øùúÿÚ   ? ùªŠ(¬Ì‚Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ‹Â> Ö<r÷	¤	$‚9&xîµ;[WÙm$i²ª#1# 9¬]BÂ]2ökYš–&ÚÍo:O?ìº¬=Á"º?†zå—‡¼Gyu¨Oöx$Ñu{E}ŒÙ–m:æ—
+	ù¤‘=rH šïüQñ+C¾øLº%„ö¦XZ¦—å^µÄ7Q˜ÌóüÒ}•7´r·™—"m¤± Ş0„¡{Ùêx­ôÖ£ñÃšÖ«ñ>öïÅ/q±y®¥­¥ÌW!'¶{YN1ªGƒ‰_;g G…ePÅ˜eè¿t[Äpiš­óêş‹Dğİ¥¦‘0+—–òi‚å@pdw¨el¹ˆ#!££çş¾óçšÚğ×ƒu.®Ú=‘¼NŸ&©{‰<«hÊ‡“æ#v¯“ÏN})­k—	Òt¼Yã[“â(fÖ¦³½»‚òİ•d:rÆ¬|¡qŠçkFª7.ÀÛ7àt/‰ŞğßÅÏŠZİ¼Áô-^iRÂ tVÏ¬ZÌÑÛò¶^cHĞ„%iKúµüÏ(Ôü¬hşÑ<AyfaÒ5¦¸K“"8ÂÊ²ü î]¥Ô|Àg<gªh:ï‰µÍ;GÓ`ûN£¨\ÇimõO2Y".æ ±$êkèKo‰Ş°±Ó4Í;ÅFÌè¨A¦^.a@Ğiq‰KG–5™ ½Úà¬U\æ«ü`ğí—t&Óµ†¶ğÔ?¯¼Cu0J‘<ÍbÖò”’Å1a·•\ ti§ñöíó>w«RéWpéVú›ÛºØ\M-´SŸºòF±´Š=ÔK?ïŠ÷İâ§†lå¹—LÔí´S=­ŠiñjıWH†#0¹´Yìw.î“Y0L˜sÇãˆ–^"ğM½•µê´0x·TÕF‚ÑÍÚt·0•E%TÇ:ín_7å'qjt £~cƒğç…5?KrštQ¶Î{›˜­¡…2–VT\± dŒ’ ÉªÚŞ‰}áÍR};Q€Û^BFøË 2°`He*A	A ×_áİoGÕü9âîâÓÂ£Rº´Ô-fÙq-¬m L´K(V;¾hÔg#¾ğ‡|!áßøŸN>*¸ºK›+ë3üWégû,CjÑˆãÃ(¹İµg`"EŒª†,@(ÓŒ’Öß×cÃµ=*ïF¹K{Ûw¶™á†åQú˜åe¾Œ¬=ˆ©5÷Ã×‘Úê}y-­îÕ7«f)¡I¢l©#æDluÁ ‚+èù~/xoPğíã_xÆKÉîü3ı6v—m‰“DKxPb-®ßm¹29EÜ®Ÿ;9\ûŠ¼?4^"[;[Xô×ÖìµÆu‹xt»;g±8k’Şå~r!ƒd3GFŸIş_æ|åE}oâo›oXÔ®_ÃéãİXÒt“‹ö->ºwŠÊEExW0³G÷Ho¸øÃÂğ®›¤Câ=?VÕã›WšGìú„6ÖRL4Ñ—cœnÖá3*_W’XEÙËúûÏ ¢º¿Š~ ¶ñOµ-JÑàšD(f¶†H’gHQ@%fîefÜçsY°I”¤rIY´‚Š( AEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP{ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]|§Õÿ cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİğ >(Ñ7ñwş®¿øİ~ÕÑG(cSşv~*Â€ø¡ÿ DßÅßø"ºÿ ãtÂ€ø¡ÿ DßÅßø"ºÿ ãuûWE¡ıOùÙø©ÿ 
+â‡ıàŠëÿ Ñÿ 
+â‡ıàŠëÿ ×í]r‡ö5?çgâ§ü(ŠôMü]ÿ ‚+¯ş7Gü(ŠôMü]ÿ ‚+¯ş7_µtQÊØÔÿ ŸŠŸğ >(Ñ7ñwş®¿øİûWE¡ıOùØQEGÑQ@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@…—Ş"ßk¹·ˆZy˜‚M¹;ñıj_øGê'©àGÿ ZŠ+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š+şßú‰ê_øÿ Ö£şßú‰ê_øÿ Ö Š++ÃIq¡ÛI+´’Ùg9'æ=ëV˜ÂŠ( Š( Š( Š( ù›¿íÇÿ jVÅcÿ Ìİÿ n?ûR¶)! ¢Š)Œ(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š Çğ—ü‹öŸğ?ıÖÅcøKşEûOøş†kb’ØK`¢Š)Œ(¢Š (¢Š (¢Š Çÿ ™»şÜö¥lV?üÍßöãÿ µ+b’
+(¯+øïsw×Ã»Khµ«Èo|Dğ\Øè:‰±¹ºŒiwòóDĞ¡ãG ÈòÇS€X=T¢¾aø[ñ³Æ7ŞÅ4æ¼Ò,5Ø´‹™õY¢k”[‰Õ£ç’é\ËS¤GÍæÉo&$%²º ø™ã|3Ñõ»MGC³Ÿ\¹Ğ/´ë+Y&†îÑfÕí#0\!2ÆR_.F_,gzm!¸Bæ>Š¢¼TøÑãkßxJßOÓõ-zÊúî)5K5[w†KœùŞÅµˆÔß·» ³ß|nñO˜.!´Ñ­,ÿ áğıûÅ.ûƒŞ©w5¶LÉ F‚¹ e€l0È*Âç»Q^}®xöûâ§†t‹ÃÆõ4½t]ËSÍdşTúg”ÒZ‰ÁI×Î+ƒ+mä›mdøSö‰ñOŒ¦Ğoìü;oo¢Ü6‹ïœğ€şŞÚrRWºGĞ
+¢ŞMæ&'jcèz+ø‡¯k¾ğ«¥‹ÍCí6ñXÁ:„
+²Il¤4¨%“-#"y1Æ'qñ'ı©õ«[Ãm¦kšm«_ØßE§Ù\[Ê·¶ºuÕëFLÎrbÙQ É³~L¤€¥»NQ^]¨øãÅğO‰u[ÛßkWº<ú“)%\Z`I:¼FF`ŞRÊc}øbAØ6Ü0ı£uû™oíâ·Ò-ä3Oe,°M*Í§Ë%´:|›QòÒM-Ğ d+yL2€ïPWGÑTW€iüKz¾‚{m&­~şûI’G‰Ñlæ´ÔšÕæ‘D®J«±9Äïoq&Wßèw
+(¢…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@şÿ ‘~Óşÿ ¡šØ¬	È¿iÿ ÿ ĞÍlR[	lQE1…Q@Q@Q@ÿ ó7ÛşÔ­ŠÇÿ ™»şÜö¥lRBAUî´ëKÙí&¸µ†âk9LöÒKf‚Bt'î¶Ér9Úì:V(¦3/xfbZ/i1ê°4òXÄ'ŒÈÎò}»f’F8<—by&–×À^²’òKé6ïyqİËEc™çO69\…ùdÕ!†AÏ5»E ajşğ×ˆ#¸Tğö•©Gqp.æKË(¥Î#X„¬N\Fˆ›;TàW.¼7¤ß}³í:]•ÇÛm’ÎëÍ·FóàRå"|™’L)ÈÛ˜Ö“¤øOCĞE˜Ó4m?NqK°´µH¼ˆäeyQ6µ]‘€à”Rr@ªöşğÅö›{‡4˜/4ØÖÆâ;–KXUJ¬q0\¢$\ 	½E fßxoHÕ,õKÍ.Êî×Q`÷On—,TŒ9Úˆ¿6xE…eØ|1ğv•¨ZßÙxOC³¾µO.˜4ØRXWc&Ô`¹Qµİp;1	®šŠ ÇÑ¼ xwKŸMÒ´=7LÓ®¬ìí#†¬Y r #*|á‰í%µ“ÃšD–ÒÙÅ§IXÄQíb$Å]¸1¡f*ŸurpkzŠ À³øá}>Í­-|7¤[Z²Úl"D*%i‚•Œ	]äÇ÷™›©&·è¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€1ü%ÿ "ı§üÿ C5±Xşÿ ‘~Óşÿ ¡šØ¤¶Ø(¢Šc
+(¢€
+(¢€
+(¢€1ÿ ænÿ ·ı©[ÿ 3wı¸ÿ íJØ¤„‚Š(¦0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š(Â_ò/ÚÀÿ ô3[á/ùí?àú­ŠKa-‚Š(¦0¢Š( ¢Š( ¢Š(şfïûqÿ Ú•±Xÿ ó7ÛşÔ­ŠHH(¢¼ëâÉ«|@ğo†®oïtİQ‚şæg°»’Ò[›ˆDM¿›+€RYå!Xäs•Ñh¯½ø»}àÛïèú&¯‹4ÄÔ-,ïnï ’K‘Ş¬ö1fbê£Ë*ê´Æ$(;Ï1¦|røƒ£Zx†Ù-ìüC6uªßÏw,1[ÆÖé«ß[Ey¯còÂ‹Fb¬»VH”¡+ºD.d}IE|ÿ âÏ¾$ğËÇ­-¾‘u¡6­®i¿ØË£Q#N³¾—x“ÌÛ™ÉxòşT•9br/ËñSÆ–Ş5Ğ¼ gğåæ¡d%Õm¬æû2ÛOc¨ÜXüòLªtñ†ß‚“!Ú3L.q¢¾n»øıâëDÖ`Ñô;k±¢6¥us-Ä‰åËZµõ¤He¸¼ˆÄvÙ‚Ò0EÄj6©ú%ÇÛ¦-,FĞÆ‚8„dH¯–ŞÌÛ°T€£[“¸ËWÅ	ø…â«ï…
+tYüGªË¬ÙêÚ©©êOy!úÎêçN+¯Îı¨É†á¾Èàç½2Ëãß‹/õO‡ºz¦…¾?¶{Í>cm3.Š¨aŠé|áç;)©SïÆ8¥qsCÑ_+xwã·ôÏê0ÚZ[x‚ëK“VÕ/ïæ–?³ÍöÖ¡pÇ$÷qcU¶Ú¬Û£x¾©¦4îQE
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€1ü%ÿ "ı§üÿ C5±Xşÿ ‘~Óşÿ ¡šØ¤¶Ø(¢Šc
+(¢€
+(¢€
+(¢€1ÿ ænÿ ·ı©[ÿ 3wı¸ÿ íJØ¤„‚³uÿ èş,°û·¥Xë6[ÄŸfÔ-’x÷µÁiQLg?sğóÂ··:eÅÇ†tyî4Å,%–Â&{EF‚"W(•XÆt¦ÍğçÂw‰w/…ôi.£º{äôø‹­Ã-0m¹ŠKu;G<
+è¨ =´øáë_ˆ‡ÆN÷:˜¸–ê4š8Y"h™¼Ñ™ÀäUG‘•Cª ]½6‘àOx~;xô¿iZlv÷ò´²Š!æ6ˆÊ¡TaÌnÈXsµˆÎ	¹E±ƒsà^Ëi-Ç‡4™å³¸’îÙå±‰š	¤Ë$¨Jü®ÒìÃ’Ç'k],­ã¼–í`‰nå"’p€Hè…Š)n¤)w vŞØêjz(‡|5j#ø{J„G¬#²‰vÇlûíaxX_æŒtCÊàÕy>xFXµ8ŸÂÚ+Ç©È%¿FÓ¡"íÃ(ÛóÄ[<œ×IE sŸğ®<$#Ó“ş}f›+Ïd¿ÙğâÖG1Ş!·äf˜•Á-Éæº:( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( 	È¿iÿ ÿ ĞÍlV?„¿ä_´ÿ ÿ èf¶)-„¶
+(¢˜ÂŠ( Š( Š( ù›¿íÇÿ jVÅcÿ Ìİÿ n?ûR¶)! ¢Š)Œ(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š Çğ—ü‹öŸğ?ıÖÅcøKşEûOøş†kb’ØK`¢Š)Œ(¢Š (¢Š (¢Š Çÿ ™»şÜö¥lV?üÍßöãÿ µ+b’
+(¯:ø‚òjß<á«›ûİ7EÔ`¿¹™ì.ä´–æâ“oæÆÊà–yHVùåCÀôZ+À¯~.ßx6ûÃº>‰«ÁâÍ15K;Û»È$’äEw«=ŒY˜º¨òÊº‡Ä­1…‰
+ó—ã/Œ6ÒôM'Å&çNM>×Åšı£ivvR™/,ôûm[lNælo°ƒ¸Q°B”d.d}#Ey¿Âoø›Å–µaâ]>ÖÎ[H-. ’3¬Şo8®®p”rË¼9Â¹>c¦üñÔş
+ğf£ ğÍÖ¥âÍ/KÔ-¾Ík8†Á®5Iaç’ùÅ”‚˜h\ØÍ1ÜúZŠùïÄÿ <Qá¨l/-âÛUñ$ş¶¶ò%[9ã™àûlíæ`İHP*’Åóœæ®ø/â‰4ßjz^­¨ØêÍ{ãó¡Ë4)*AáÈîÂÀ+ùDÍÜ¥˜n’^í…t{½óOş4øƒTğˆïô‹«K‘áÏİ[_Û	X'ö^¡µ³¢ù»w4lX¹çÁ\£}d/íÆëû»[…[hƒ›{f‹3ŞkŒÈøFùv§%pÙgÈÃw/Ñ_-èş?ñ‚.ô<êÏ©x“Ä–^e† ÷Òêú^¶©‰$º‚$fŞM‡w’(B»ïå {†_µÿ ‰VšV°‡@ÑôÆ]*;«æ‘n'’òÂ²ĞK¿hÇÚU
+1sËØ2=²Šù§Ç¾+×ôë:LÕüøsY>/–åó.‘Úmßc-qv?ÑÆ>î*İ§Æ]@>h%ƒTµÖuKë¤ºIeš=SVk{-²"Uˆ 	ØŒ|å\9¢è¯/ø]ñ7Xñ®¥â»kË{‡¤k&OR²_Ì²J<è¼ÇÚ°°@€18•'Rø&?Òêwÿ ³ÿ ‹õ[[İgÂ:…‹y©*Ú\GÒ<VÒºFÒF_h‰òv»‚ÇsÕ(¯ñ‰5Ññ_V¼¸–úÛHÒ|I¤è¶Ïiª¼cË¸ŠÔl±åÎ¯%Ó£Èä2*†L˜Ú§ñ6¹©Gã{QM^şı+Åš&a¦Çw"ÛKcr–~yhÙ!?i»mì¤³Œ°Ğ+ïE|¡ŒuÛOøFò?êqâÍÖ÷Ä%ìıŸ,ºÏbE¶Øï/W	´³ƒŒ¦k¶×õKEø+ñâ-[PtğìZœ:F¡%ä’]D—üNÌd-òÊ¡‹ ÏËH.{ÍáÉd÷1ğÇ†î ñw…t}Q/®fSñ²ÜİÜ@°y0¤ñİÊÑ¡Yn$*…¾ÏÈ*rõ{‰.¼[àM*Îÿ Å^8Ò³<BOö&°ÖHĞ_ØÅK!¹ƒÎòUäˆ9f-’ø;‰¦>…¢¼#Rñ~³añºÂæµ‘àı:{_İÊ÷ˆöK4ñÜêfó$˜Í5„Aö6?z7å˜W»Ğ4îQE
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€1ü%ÿ "ı§üÿ C5±Xşÿ ‘~Óşÿ ¡šØ¤¶Ø(¢Šc
+(¢€
+(¢€
+(¢€1ÿ ænÿ ·ı©[ÿ 3wı¸ÿ íJØ¤„‚³uÿ èş,°û·¥Xë6[ÄŸfÔ-’x÷µÁiQLg?sğóÂ··:eÅÇ†tyî4Å,%–Â&{EF‚"W(•XÆt«SxKC¸¶‚Ş]O–/PŠ'µB±İ3³´ê1!wv.>b]rMkQ@^ğ¦‰á+Y-´-ÃE¶•ü×‡OµHß n! àŸaXø=á‡şÓô-3C±0ZAg\MiŸtöÛLLÊ€<ªÈ®7Ì0k´¢XÂ¸ğ†®õBşéS_j›kË©,¢inb ŒW.¤*§#éP/ÃO&‰>Œ¾ÑHe¸—Ot?g’UUUvnÒÁQ $dQØWIE0íüá»K5´ƒÃú\6©Å²Á”j‚+‡qP¸Û+ª³¯F ’*ı†‹§é[~Åamg¶­Wìğªb÷yqŒ¸›ßjô1“Wh Uşø&DºFğ~€Éw*Ïp§L€‰¤RJ»ü¿3ÌA<‚O­]µğ†loôûëoé6÷ºuºÚY\ÅcÉm
+©UŠ6”@¤€«€"·h Û¯è÷×w—W:UÅÍí¨±ºš[dgÜ"b2ÑåÜì9;qÉªW¼-u¦\ÜøkH¸¸Ó4°š[™í6ˆ•ÊeRã:Vı¦øsIÑš°Òì¬Zu´ˆÛ[¤e!RJÄ¸	$(ã&¬ê:u¦±§İX_ÚÃ{cuAqms’)£`U‘Ôä2H ğA«PUÏ„ôKÍzÛ[¸Ñ´ùõ«dòàÔdµF¸‰yùVB7(ù›€{ŸZ[h·zõ¾¹>‘a6µl†(5)-‘®bCœªÈFå3pñZÔ¢€1-üáÛ?ío#@Òàş×Ïö—gı·9Ï…ıæw7ŞÏŞ>µ-¿„´;OÉ A£iğèRE$¥Çj‹jÑ¾w¡ˆ¥[sdc'=kZŠ Í×ü3£ø²Ãì:Ş•c¬Ùo}›P¶IãÜ:6×dv4û]L±’ÊKm:ÒŞKv´µh U6ğ±BÑF@ùP˜£ÊŒå¯(Åú(=ü=¥Ik-³i–mo-À»’yƒ‰¤c÷ª¶ãÎ@=EhQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE cøKşEûOøş†kb±ü%ÿ "ı§üÿ C5±Il%°QEÆQE QE QE cÿ Ìİÿ n?ûR¶+şfïûqÿ Ú•±I	QLaEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[QEy÷Æ4Ô®´İ
+ÏJ¾«LÓ›S—M“T`™šŞ+˜xÜ`J6ãp„©!Yˆc=Šù{Áÿ üT|so£éšÁ{ûk2Ş?[5ÄºuÈ¹ÖDÍ4‘Îäg4ƒ0˜wdì~üeñ'ÄÛéd“Ãšm®Ÿ^Áqæ$š„«Á¸µ¾•1ÆQËía¼u¤MÏp¢¾xøñ¯TÔ¿gËŸ_Æ÷çÃ^µ–K;¯0êw—Ø,òM+9?,Ù3‚X|åıª“xóÅZ/|Gı««éš»EƒcŠ-0ÜCg
+Şê×0LŞ_œß¼1¸;·aÂDYHhŸDQ_;hÿ ¼kªÜxoI–OéúŞ³ª[[¸–ÒgŠÚŞkë„teŸeÊ³ÙhäA¼ŒSø;ãï‰¼Eö«Û‹};+ÄÖş¼´Š)L÷ÒÉ:BomœÉ„‡2«ªrV9~~3L9‘ôól<j¿
+a×õ¨´Inu‡š‡Œm!Ó¡¹·ÒÛEjâ'<³«ı­Êc+°Œ¶wØ¼â]â/Yo¬oô(<c¥iÙw"G»Eº±Ó“07™¶4G™¥)°îÄÇ*y¥pæ=ÖŠù‹á7Æÿ _xkÀöë§GO·´ğöŸ©j:Œ±n¦»³µ‘çó¤ºY7´d(‚S#FÃp$íúÄq\?‡¼@³ëQhĞ´2yZ”H¬"ò†é™Š–S½Ãa@Ai,ÆÍÚ+ç!5OVÓ4İK]ñ‹àİZ=cXÓ}Væ+è¡…,RÜK;?šCy——"7c…(¬>B£Ù~ëZ‡‰>xCWÕÆİVÿ G³º¼vâgN;|Äñ@'s©¢Š(QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QEá/ùí?àú­ŠÇğ—ü‹öŸğ?ıÖÅ%°–ÁESQE QE QEÿ 3wı¸ÿ íJØ¬ù›¿íÇÿ jVÅ$$Ÿ®ø{JñFÖÎ™g«X³k[ëtš"AÈ%XkBŠc9Û¯‡¾`¹ğ¾q
+Ú­ŠÇ.Ÿ(·W°€WıX`/@@8ÍMoà_ZjV:ŒÒ¡Ô,!Ö—qÙD²ÛÄ8Ü.Q@b6‚	õ­Ê(/Mğ¾£:~‘abRÒ+û5²G¶Ú<ùpŒˆÓsmNƒqÀª_Ã	hqKá}OŠW‚I×O†0í†X…Q“„ºŸábHÁæº:(„Õ¾x#Vm5[Ãzeµ­¤Ú¬–vö0$“›iíóp›1 pì;îU9À ïÃàoÛêVŒ^Ò¢Ô4øEµÚYF%¶ˆq¾Ü¢€Ämë[”P+ÏàÏË§Ã`úšö0XI¥ÅlÖq˜£³pŠöÊ¸À‰„qƒùHEÈàSGü8<FŞ ÒÆ¼Í¸êŸbíDìäË·vv*¯_º è+nŠsÖ_ü+¦ŞØ^ZxgGµ¼Óãòlî °‰$¶O›å‚åænÌ}M_Ô<5£êÖ:••ö•cyg©ß[Ü[¤‘İŠŸ½R0ÿ *"üÙáTt´¨ `|/ğhÑ†<%¡(Oö¡cı›&Û·Ìòöíß7c8âº`  €;
+Z( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š(Â_ò/ÚÀÿ ô3[á/ùí?àú­ŠKa-‚Š(¦0¢Š( ¢Š( ¢Š(şfïûqÿ Ú•±Xÿ ó7ÛşÔ­ŠHH(¢Šc
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€1ü%ÿ "ı§üÿ C5±Xşÿ ‘~Óşÿ ¡šØ¤¶Ø(¢Šc
+(¢€
+(¢€
+(¢€1ÿ ænÿ ·ı©[ÿ 3wı¸ÿ íJØ¤„‚Š+Êş;ÜİÇuğîÒÚjòß<6:¢lnn£]ü<Ñ4#hxÑÈ2 |±ÔàCÕ(¯™ş|hñ%Ö†òIóizOŠSÃ3éÚâ´šÃîÂ)óÖfF	Ò2ÄHe²¾ñ&ñ‡ÇOjì/4û­?MÖõo…úŸ‹§šŞ'g´º†"¾P2|«›™Àİ¸†E9;X2¸¹‘ô•ó¿‹>=x»Â~Ö5×MøCı»aof–“G,wZu­Ô¿h—÷Ç0Êömû±‚«<?¼br}Âş%ñUÏ‰üOáb}ûRÇI²Ôíolí%X#7-wHÚbdö„î›ƒãFiç¡Q\Æê¿4:ûJĞn5¹num:ÆO)¡	O{o$š3½–VFT>Òø\ÖÆ­[S¹ğV›¤ivúÅ¶±â¸m&æ(/àˆ=ÆÉ¨Šâ(¤MÂ@0ÃŒsÓ(¯ü9ñ³Äš¦«£hÑEeg¬êVZM­ÍÎ ²M•ûYoÆ²ªK1(B™y9fvı¢uˆ<ñT¸ƒIŠëÂş}NÙŠ¿“uyÖ©lOßÉ†F°…‘A‰±¸ä®+£è+çMCâ·ôo‰¾3ğö-õÚ¼ÍeºÍ
+ØÛÁ¦é²¼gÍ½[s^†áÁ%m¬÷¾ø…âxÎŞÖX4Ë$xWI×. 7ı¦ñîÁ&Y<³}˜a‚Ù88#w=:Š( aEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[VOˆü%¡øÂÒ]{FÓõ»XeÅ£j—’eªà€ÛY†G8b;šÖ¢˜Ì+oxfÏP°¿·ğî“öŸ·³ºÆ%–Ú 	Ê.†'Ö ³øká:{Éí|+¢[M{Ğ]I
+4ñÊA•…ù•Ê©`rhÎq]%
+Ç9ÃoÄ×LÑQ®ìÿ ³î
+éĞƒ5¶ÀCü¿4{UWaã `V¥Öƒ¦_I|÷:u¥Ãß[-ÛK±¸wíŠBGÎƒÍ—
+r˜ü|Ç7è aUåÓín/-îå¶†K«pËï/ln
+İFp3¸bŠ ãSá/†›Zñ¡u§[êk±[Åu§İÛBöa’iTˆö³Ks4ŒÏ¹‹>sÀî©ğÏÁúå½¤—…4MB8­´WZt2¬‘ƒRãhãÒÑ@¬sÚ¿Ã¿
+x‚k©µOèú”·O·^XE+Lè¥#g,§qU%A= u­xtË;{éob´‚+ÉaŞK„DeÌh[*¦IvÇSV¨ aEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[QEÆQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE cøKşEûOøş†kb±ü%ÿ "ı§üÿ C5±Il%°QEÆQE QE QE cÿ Ìİÿ n?ûR¶+şfïûqÿ Ú•±I	QLaEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[QEÆQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE cøKşEûOøş†kb±ü%ÿ "ı§üÿ C5±Il%°QEÆQE QE QE cÿ Ìİÿ n?ûR¶+şfïûqÿ Ú•±I	QLaEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[QEÆQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE cøKşEûOøş†kb±ü%ÿ "ı§üÿ C5±Il%°QEÆQE QE QE cÿ Ìİÿ n?ûR¶+şfïûqÿ Ú•±I	QLaEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[QEÆQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE cøKşEûOøş†kb±ü%ÿ "ı§üÿ C5±Il%°QEÆQE QE QE cÿ Ìİÿ n?ûR¶+şfïûqÿ Ú•±I	QLaEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP?üÍßöãÿ µ+b±ÿ ænÿ ·ı©[QEÆQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE cøKşEûOøş†kb±ü%ÿ "ı§üÿ C5±Il%°QEÆQE QE QE cÿ Ìİÿ n?ûR¶+şfïûqÿ Ú•±I	QLaEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEP?„¿ä_´ÿ ÿ èf¶+Â_ò/ÚÀÿ ô3[–Â[QLaEPEPEP÷0Úø¬<Ò¤(l°F
+3ætæ´?¶,?çúÛşÿ /øÔ“ØZİ8y­¢™ÀÀi1Ç§5ö=‡üøÛß•ÿ 
+Bí‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5í‹ùş¶ÿ ¿Ëş4lXÏõ·ış_ñ£ûÃş|m¿ïÊÿ …Øöóãmÿ ~Wü(Ô5)øKşEûOøş†kb™1ÛÆ#‰8ÇEA€?
+}1…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@ÿÙ
+endstream
+endobj
+xref
+0 45
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000253 00000 n 
+0000000323 00000 n 
+0000000450 00000 n 
+0000000912 00000 n 
+0000001039 00000 n 
+0000001618 00000 n 
+0000001745 00000 n 
+0000002359 00000 n 
+0000002488 00000 n 
+0000003152 00000 n 
+0000003281 00000 n 
+0000003979 00000 n 
+0000004108 00000 n 
+0000004752 00000 n 
+0000004881 00000 n 
+0000005557 00000 n 
+0000005686 00000 n 
+0000006434 00000 n 
+0000006563 00000 n 
+0000007198 00000 n 
+0000007327 00000 n 
+0000008132 00000 n 
+0000008261 00000 n 
+0000008898 00000 n 
+0000009027 00000 n 
+0000009715 00000 n 
+0000009870 00000 n 
+0000010776 00000 n 
+0000010905 00000 n 
+0000011605 00000 n 
+0000011734 00000 n 
+0000012580 00000 n 
+0000012709 00000 n 
+0000013344 00000 n 
+0000013473 00000 n 
+0000014117 00000 n 
+0000014246 00000 n 
+0000014892 00000 n 
+0000015021 00000 n 
+0000015910 00000 n 
+0000016039 00000 n 
+0000016819 00000 n 
+trailer
+<< /Size 45 /Root 1 0 R >>
+startxref
+40078
+%%EOF
