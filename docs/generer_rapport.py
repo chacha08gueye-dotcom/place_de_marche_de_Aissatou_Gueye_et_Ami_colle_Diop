@@ -146,7 +146,7 @@ PAGES = [
       "RG3 : stock disponible suffisant.",
       "RG4 : solde suffisant.",
       "RG5 : seul un administrateur valide une boutique.",
-      "mvn test : 6 classes de test, tous les tests passent."]),
+      "mvn test : 8 classes de test, 20 tests, tous les tests passent."]),
     ("6. Performance - protocole",
      ["Environnement : JDK 17, MySQL 8.4, 1000 lignes de commande.",
       "Charge : 100 executions par scenario, 5 tours d echauffement.",
