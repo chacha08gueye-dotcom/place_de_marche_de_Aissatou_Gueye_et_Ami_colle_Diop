@@ -3,14 +3,21 @@ package sn.isep.ui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GradientPaint;
+import java.awt.GridLayout;
+import java.awt.RenderingHints;
 import java.awt.print.PrinterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JButton;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
@@ -39,6 +46,12 @@ import sn.isep.service.SuiviService;
 
 public class EspaceRoleFrame extends JFrame {
     private static final Color VERT = new Color(31, 94, 68);
+    private static final Color VERT_CLAIR = new Color(229, 241, 233);
+    private static final Color FOND = new Color(246, 248, 245);
+    private static final Color SURFACE = Color.WHITE;
+    private static final Color TEXTE = new Color(37, 49, 42);
+    private static final Color MUTED = new Color(107, 122, 113);
+    private static final Color BORDE = new Color(224, 231, 225);
 
     private final CompteService compteService;
     private final BoutiqueService boutiqueService;
@@ -76,12 +89,17 @@ public class EspaceRoleFrame extends JFrame {
         setSize(980, 620);
         setLocationRelativeTo(null);
 
-        JPanel racine = new JPanel(new BorderLayout(0, 18));
-        racine.setBackground(new Color(248, 249, 246));
-        racine.setBorder(new EmptyBorder(28, 36, 24, 36));
-        racine.add(creerEntete(utilisateur), BorderLayout.NORTH);
-        racine.add(creerZoneGestion(), BorderLayout.CENTER);
-        racine.add(creerPied(), BorderLayout.SOUTH);
+        JPanel racine = new JPanel(new BorderLayout());
+        racine.setBackground(FOND);
+        racine.add(creerNavigation(utilisateur), BorderLayout.WEST);
+
+        JPanel contenu = new JPanel(new BorderLayout(0, 22));
+        contenu.setOpaque(false);
+        contenu.setBorder(new EmptyBorder(28, 34, 24, 34));
+        contenu.add(creerEntete(utilisateur), BorderLayout.NORTH);
+        contenu.add(creerZoneGestion(), BorderLayout.CENTER);
+        contenu.add(creerPied(), BorderLayout.SOUTH);
+        racine.add(contenu, BorderLayout.CENTER);
         setContentPane(racine);
 
         if (role != RoleUtilisateur.CLIENT) {
@@ -89,73 +107,235 @@ public class EspaceRoleFrame extends JFrame {
         }
     }
 
+    private JPanel creerNavigation(Utilisateur utilisateur) {
+            JPanel navigation = new JPanel();
+            navigation.setBackground(SURFACE);
+            navigation.setPreferredSize(new Dimension(235, 0));
+            navigation.setBorder(BorderFactory.createMatteBorder(
+                    0, 0, 0, 1, BORDE));
+            navigation.setLayout(new BoxLayout(navigation, BoxLayout.Y_AXIS));
+            navigation.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createMatteBorder(0, 0, 0, 1, BORDE),
+                    new EmptyBorder(28, 22, 24, 22)));
+
+            JLabel logo = new JLabel("teranga");
+            logo.setForeground(VERT);
+            logo.setFont(new Font("SansSerif", Font.BOLD, 27));
+            logo.setAlignmentX(LEFT_ALIGNMENT);
+            navigation.add(logo);
+
+            JLabel baseline = new JLabel("PLACE DE MARCHÉ");
+            baseline.setForeground(MUTED);
+            baseline.setFont(new Font("SansSerif", Font.BOLD, 9));
+            baseline.setAlignmentX(LEFT_ALIGNMENT);
+            navigation.add(baseline);
+            navigation.add(Box.createVerticalStrut(42));
+
+            JLabel section = new JLabel("MON ESPACE");
+            section.setForeground(MUTED);
+            section.setFont(new Font("SansSerif", Font.BOLD, 10));
+            section.setAlignmentX(LEFT_ALIGNMENT);
+            navigation.add(section);
+            navigation.add(Box.createVerticalStrut(12));
+
+            JLabel accueil = new JLabel("  Vue d'ensemble");
+            accueil.setOpaque(true);
+            accueil.setBackground(VERT_CLAIR);
+            accueil.setForeground(VERT);
+            accueil.setFont(new Font("SansSerif", Font.BOLD, 13));
+            accueil.setBorder(new EmptyBorder(11, 12, 11, 12));
+            accueil.setAlignmentX(LEFT_ALIGNMENT);
+            accueil.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+            navigation.add(accueil);
+            navigation.add(Box.createVerticalGlue());
+
+            JPanel profil = new JPanel();
+            profil.setOpaque(false);
+            profil.setLayout(new BoxLayout(profil, BoxLayout.Y_AXIS));
+            profil.setAlignmentX(LEFT_ALIGNMENT);
+            JLabel avatar = new JLabel(initiales(utilisateur.getNom()));
+            avatar.setOpaque(true);
+            avatar.setBackground(VERT);
+            avatar.setForeground(Color.WHITE);
+            avatar.setFont(new Font("SansSerif", Font.BOLD, 16));
+            avatar.setHorizontalAlignment(JLabel.CENTER);
+            avatar.setPreferredSize(new Dimension(46, 46));
+            avatar.setMaximumSize(new Dimension(46, 46));
+            avatar.setBorder(new EmptyBorder(12, 0, 12, 0));
+            profil.add(avatar);
+            profil.add(Box.createVerticalStrut(9));
+            JLabel nom = new JLabel(utilisateur.getNom());
+            nom.setForeground(TEXTE);
+            nom.setFont(new Font("SansSerif", Font.BOLD, 13));
+            profil.add(nom);
+            JLabel roleLabel = new JLabel(roleLibelle(role));
+            roleLabel.setForeground(MUTED);
+            roleLabel.setFont(new Font("SansSerif", Font.PLAIN, 11));
+            profil.add(roleLabel);
+            navigation.add(profil);
+            return navigation;
+    }
+
     private JPanel creerEntete(Utilisateur utilisateur) {
-        JPanel entete = new JPanel(new BorderLayout());
+        JPanel entete = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                Graphics2D dessin = (Graphics2D) graphics.create();
+                dessin.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
+                dessin.setPaint(new GradientPaint(0, 0, VERT,
+                        getWidth(), getHeight(),
+                        new Color(47, 126, 91)));
+                dessin.fillRoundRect(0, 0, getWidth(), getHeight(), 24, 24);
+                dessin.dispose();
+            }
+        };
         entete.setOpaque(false);
+        entete.setBorder(new EmptyBorder(28, 32, 28, 32));
+        entete.setPreferredSize(new Dimension(0, 150));
 
-        JLabel titre = new JLabel(titrePour(role));
-        titre.setForeground(VERT);
+        JPanel textes = new JPanel();
+        textes.setOpaque(false);
+        textes.setLayout(new BoxLayout(textes, BoxLayout.Y_AXIS));
+        JLabel badge = new JLabel(roleLibelle(role).toUpperCase());
+        badge.setForeground(new Color(219, 239, 226));
+        badge.setFont(new Font("SansSerif", Font.BOLD, 10));
+        JLabel titre = new JLabel("Bienvenue, " + utilisateur.getNom());
+        titre.setForeground(Color.WHITE);
         titre.setFont(new Font("SansSerif", Font.BOLD, 27));
-        JLabel bienvenue = new JLabel("Bienvenue, "
-                + utilisateur.getNom());
-        bienvenue.setForeground(new Color(75, 85, 78));
+        JLabel sousTitre = new JLabel(sousTitrePour(role));
+        sousTitre.setForeground(new Color(228, 241, 233));
+        sousTitre.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        textes.add(badge);
+        textes.add(Box.createVerticalStrut(8));
+        textes.add(titre);
+        textes.add(Box.createVerticalStrut(7));
+        textes.add(sousTitre);
+        entete.add(textes, BorderLayout.CENTER);
 
-        entete.add(titre, BorderLayout.NORTH);
-        entete.add(bienvenue, BorderLayout.SOUTH);
+        JLabel monogramme = new JLabel(initiales(utilisateur.getNom()));
+        monogramme.setOpaque(true);
+        monogramme.setBackground(new Color(255, 255, 255, 35));
+        monogramme.setForeground(Color.WHITE);
+        monogramme.setFont(new Font("SansSerif", Font.BOLD, 24));
+        monogramme.setHorizontalAlignment(JLabel.CENTER);
+        monogramme.setPreferredSize(new Dimension(82, 82));
+        monogramme.setBorder(new EmptyBorder(22, 0, 22, 0));
+        entete.add(monogramme, BorderLayout.EAST);
         return entete;
     }
 
     private JPanel creerZoneGestion() {
-        JPanel zone = new JPanel(new BorderLayout(0, 12));
+        JPanel zone = new JPanel(new BorderLayout(0, 16));
         zone.setOpaque(false);
         zone.add(creerActions(), BorderLayout.NORTH);
 
+        JPanel carteTableau = new JPanel(new BorderLayout(0, 12));
+        carteTableau.setBackground(SURFACE);
+        carteTableau.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(BORDE),
+                new EmptyBorder(18, 18, 18, 18)));
+        JLabel titre = new JLabel(role == RoleUtilisateur.ADMIN
+                ? "Toutes les boutiques" : "Mes boutiques");
+        titre.setForeground(TEXTE);
+        titre.setFont(new Font("SansSerif", Font.BOLD, 17));
+        carteTableau.add(titre, BorderLayout.NORTH);
         tableau.setRowHeight(30);
         tableau.getTableHeader().setReorderingAllowed(false);
-        zone.add(new JScrollPane(tableau), BorderLayout.CENTER);
+        tableau.setShowGrid(false);
+        tableau.setIntercellSpacing(new Dimension(0, 0));
+        JScrollPane defilement = new JScrollPane(tableau);
+        defilement.setBorder(BorderFactory.createLineBorder(BORDE));
+        carteTableau.add(defilement, BorderLayout.CENTER);
+        zone.add(carteTableau, BorderLayout.CENTER);
         return zone;
     }
 
     private JPanel creerActions() {
-        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel actions = new JPanel(new BorderLayout(0, 12));
         actions.setOpaque(false);
 
-        JButton actualiser = new JButton("Actualiser");
-        actualiser.addActionListener(event -> chargerBoutiques());
-        boutonsActions.add(actualiser);
-        actions.add(actualiser);
+        JLabel titre = new JLabel("Raccourcis");
+        titre.setForeground(TEXTE);
+        titre.setFont(new Font("SansSerif", Font.BOLD, 17));
+        actions.add(titre, BorderLayout.NORTH);
+
+        JPanel cartes = new JPanel(new GridLayout(0, 4, 12, 12));
+        cartes.setOpaque(false);
+        cartes.add(creerCarteAction("Actualiser",
+                "Recharger les boutiques", "↻",
+                event -> chargerBoutiques()));
 
         if (role == RoleUtilisateur.VENDEUR) {
-            JButton demander = new JButton("Demander l'ouverture d'une boutique");
-            demander.addActionListener(event -> ouvrirFormulaireBoutique());
-            boutonsActions.add(demander);
-            actions.add(demander);
-            JButton expedier = new JButton("Expédier mes commandes");
-            expedier.addActionListener(event -> ouvrirExpeditions());
-            boutonsActions.add(expedier);
-            actions.add(expedier);
-            JButton releve = new JButton("Imprimer le relevé");
-            releve.addActionListener(event -> imprimerReleve());
-            boutonsActions.add(releve);
-            actions.add(releve);
+            cartes.add(creerCarteAction("Nouvelle boutique",
+                    "Créer une demande", "+",
+                    event -> ouvrirFormulaireBoutique()));
+            cartes.add(creerCarteAction("Expéditions",
+                    "Suivre les commandes", "→",
+                    event -> ouvrirExpeditions()));
+            cartes.add(creerCarteAction("Relevé vendeur",
+                    "Imprimer les commissions", "≡",
+                    event -> imprimerReleve()));
         } else if (role == RoleUtilisateur.ADMIN) {
-            JButton valider = new JButton("Valider");
-            valider.addActionListener(event -> modifierBoutique(
-                    "validée", false, boutiqueService::valider));
-            JButton suspendre = new JButton("Suspendre");
-            suspendre.addActionListener(event -> modifierBoutique(
-                    "suspendue", true, boutiqueService::suspendre));
-            JButton reactiver = new JButton("Réactiver");
-            reactiver.addActionListener(event -> modifierBoutique(
-                    "réactivée", false, boutiqueService::reactiver));
-            boutonsActions.add(valider);
-            boutonsActions.add(suspendre);
-            boutonsActions.add(reactiver);
-            actions.add(valider);
-            actions.add(suspendre);
-            actions.add(reactiver);
+            cartes.add(creerCarteAction("Valider",
+                    "Approuver une boutique", "✓",
+                    event -> modifierBoutique(
+                            "validée", false, boutiqueService::valider)));
+            cartes.add(creerCarteAction("Suspendre",
+                    "Bloquer une boutique", "!",
+                    event -> modifierBoutique(
+                            "suspendue", true, boutiqueService::suspendre)));
+            cartes.add(creerCarteAction("Réactiver",
+                    "Rouvrir une boutique", "↺",
+                    event -> modifierBoutique(
+                            "réactivée", false, boutiqueService::reactiver)));
         }
+        actions.add(cartes, BorderLayout.CENTER);
         return actions;
+    }
+
+    private JPanel creerCarteAction(String titre, String description,
+            String symbole, java.awt.event.ActionListener action) {
+        JPanel carte = new JPanel(new BorderLayout(10, 8));
+        carte.setBackground(SURFACE);
+        carte.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(BORDE),
+                new EmptyBorder(14, 14, 14, 14)));
+
+        JLabel icone = new JLabel(symbole);
+        icone.setOpaque(true);
+        icone.setBackground(VERT_CLAIR);
+        icone.setForeground(VERT);
+        icone.setFont(new Font("SansSerif", Font.BOLD, 18));
+        icone.setHorizontalAlignment(JLabel.CENTER);
+        icone.setPreferredSize(new Dimension(38, 38));
+        carte.add(icone, BorderLayout.WEST);
+
+        JPanel textes = new JPanel();
+        textes.setOpaque(false);
+        textes.setLayout(new BoxLayout(textes, BoxLayout.Y_AXIS));
+        JLabel titreLabel = new JLabel(titre);
+        titreLabel.setForeground(TEXTE);
+        titreLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+        JLabel descriptionLabel = new JLabel(description);
+        descriptionLabel.setForeground(MUTED);
+        descriptionLabel.setFont(new Font("SansSerif", Font.PLAIN, 10));
+        textes.add(titreLabel);
+        textes.add(Box.createVerticalStrut(3));
+        textes.add(descriptionLabel);
+        carte.add(textes, BorderLayout.CENTER);
+
+        JButton bouton = new JButton("Ouvrir");
+        bouton.setForeground(VERT);
+        bouton.setFont(new Font("SansSerif", Font.BOLD, 11));
+        bouton.setBorderPainted(false);
+        bouton.setContentAreaFilled(false);
+        bouton.setCursor(java.awt.Cursor.getPredefinedCursor(
+                java.awt.Cursor.HAND_CURSOR));
+        bouton.addActionListener(action);
+        boutonsActions.add(bouton);
+        carte.add(bouton, BorderLayout.EAST);
+        return carte;
     }
 
     private void imprimerReleve() {
@@ -489,6 +669,46 @@ public class EspaceRoleFrame extends JFrame {
             default:
                 throw new IllegalArgumentException("Rôle utilisateur inconnu.");
         }
+    }
+
+    private static String roleLibelle(RoleUtilisateur role) {
+        switch (role) {
+            case CLIENT:
+                return "Espace client";
+            case VENDEUR:
+                return "Espace vendeur";
+            case ADMIN:
+                return "Espace administrateur";
+            default:
+                throw new IllegalArgumentException("Rôle utilisateur inconnu.");
+        }
+    }
+
+    private static String sousTitrePour(RoleUtilisateur role) {
+        switch (role) {
+            case CLIENT:
+                return "Consultez vos commandes et votre activité.";
+            case VENDEUR:
+                return "Gérez votre boutique, vos expéditions et vos revenus.";
+            case ADMIN:
+                return "Validez, suspendez ou réactivez les boutiques.";
+            default:
+                throw new IllegalArgumentException("Rôle utilisateur inconnu.");
+        }
+    }
+
+    private static String initiales(String nom) {
+        if (nom == null || nom.isBlank()) {
+            return "TM";
+        }
+        String[] parties = nom.trim().split("\\s+");
+        if (parties.length == 1) {
+            return parties[0].substring(0,
+                    Math.min(2, parties[0].length())).toUpperCase();
+        }
+        return (parties[0].substring(0, 1)
+                + parties[parties.length - 1].substring(0, 1))
+                .toUpperCase();
     }
 
     @FunctionalInterface
