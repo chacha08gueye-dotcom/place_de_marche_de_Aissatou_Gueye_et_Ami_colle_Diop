@@ -93,7 +93,10 @@ Les mots de passe sont stockés sous forme de hachage PBKDF2-SHA256. Le compte c
 | Aissatou Gueye | Modèle utilisateur, interface marketplace, point d'entrée, corrections Maven et finalisation |
 | Amy Cole Diop | Modèle vendeur/utilisateur, boutiques, corrections de nommage et de coordonnées |
 
-Les commits sont visibles dans `git log --all --decorate --graph`. Les deux auteurs apparaissent dans l'historique partagé sur la branche `main`. Pour la soutenance, joindre les liens des branches et pull requests GitHub utilisés pour les travaux de groupe.
+Les commits sont visibles dans `git log --all --decorate --graph`. Les deux auteurs apparaissent dans l'historique partagé sur la branche `main`.
+
+- Branche de finalisation : [`livrables-final`](https://github.com/chacha08gueye-dotcom/place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop/tree/livrables-final)
+- Pull request : [#1](https://github.com/chacha08gueye-dotcom/place_de_marche_de_Aissatou_Gueye_et_Ami_colle_Diop/pull/1)
 
 ## Structure
 
