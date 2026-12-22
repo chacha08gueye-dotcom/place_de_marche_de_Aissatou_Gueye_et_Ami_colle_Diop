@@ -17,6 +17,21 @@ if [[ -z "$APP_DB_PASSWORD" ]]; then
   exit 1
 fi
 
+if [[ ! "$APP_DB_USER" =~ ^[A-Za-z0-9_-]+$ ]]; then
+  echo "APP_DB_USER ne peut contenir que des lettres, chiffres, _ ou -." >&2
+  exit 1
+fi
+
+escape_mysql_string() {
+  local valeur="$1"
+  valeur="${valeur//\\/\\\\}"
+  valeur="${valeur//\'/\\\'}"
+  printf '%s' "$valeur"
+}
+
+APP_DB_USER_SQL="$(escape_mysql_string "$APP_DB_USER")"
+APP_DB_PASSWORD_SQL="$(escape_mysql_string "$APP_DB_PASSWORD")"
+
 command -v mysql >/dev/null || {
   echo "Le client mysql est requis." >&2
   exit 1
@@ -47,7 +62,7 @@ MYSQL_PWD="$MYSQL_ADMIN_PASSWORD" mysql \
   --host="$MYSQL_HOST" \
   --port="$MYSQL_PORT" \
   --user="$MYSQL_ADMIN_USER" \
-  --execute="CREATE USER IF NOT EXISTS '${APP_DB_USER}'@'%' IDENTIFIED BY '${APP_DB_PASSWORD}'; GRANT SELECT, INSERT, UPDATE, DELETE ON place_de_marche.* TO '${APP_DB_USER}'@'%';"
+  --execute="CREATE USER IF NOT EXISTS '${APP_DB_USER_SQL}'@'%' IDENTIFIED BY '${APP_DB_PASSWORD_SQL}'; GRANT SELECT, INSERT, UPDATE, DELETE ON place_de_marche.* TO '${APP_DB_USER_SQL}'@'%';"
 
 mkdir -p "$DEPLOY_DIR"
 cp "$JAR_PATH" "$DEPLOY_DIR/"

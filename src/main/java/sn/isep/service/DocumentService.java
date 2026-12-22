@@ -28,6 +28,10 @@ public class DocumentService {
     public List<String> creerFacture(int commandeId, Client client,
             AdresseLivraison adresse, List<LignePanier> lignes,
             BigDecimal total) {
+        if (commandeId <= 0) {
+            throw new IllegalArgumentException(
+                    "L'identifiant de commande doit être positif.");
+        }
         Objects.requireNonNull(client);
         Objects.requireNonNull(adresse);
         Objects.requireNonNull(lignes);

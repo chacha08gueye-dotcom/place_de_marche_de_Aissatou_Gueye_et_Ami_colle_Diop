@@ -1,6 +1,7 @@
 package sn.isep.service;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -36,6 +37,18 @@ class DocumentServiceTest {
                 texte -> texte.contains("Sac")));
         assertTrue(facture.stream().anyMatch(
                 texte -> texte.contains("TOTAL PAYE")));
+    }
+
+    @Test
+    void refuseUneFactureSansCommandeValide() {
+        DocumentService service = new DocumentService();
+        Client client = new Client(7, "Awa", "awa@test.sn", "hash", "");
+        AdresseLivraison adresse = new AdresseLivraison(
+                4, "Domicile", "Rue 1", "Dakar", "", true);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.creerFacture(
+                        0, client, adresse, List.of(), BigDecimal.ZERO));
     }
 
     @Test
