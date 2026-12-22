@@ -18,6 +18,7 @@ import sn.isep.modele.LignePanier;
 import sn.isep.modele.Offre;
 import sn.isep.modele.Panier;
 import sn.isep.modele.Produit;
+import sn.isep.modele.SuiviCommande;
 import sn.isep.modele.Vendeur;
 
 class CommandeServiceTest {
@@ -101,6 +102,21 @@ class CommandeServiceTest {
             this.lignes = lignes;
             return 42;
         }
+
+        @Override
+        public List<SuiviCommande> listerSuiviClient(int clientId) {
+            return List.of();
+        }
+
+        @Override
+        public List<SuiviCommande> listerSuiviVendeur(int vendeurId) {
+            return List.of();
+        }
+
+        @Override
+        public boolean expedierCommande(int commandeId, int vendeurId) {
+            return false;
+        }
     }
 
     private static class CommandeDaoSoldeInsuffisant implements CommandeDao {
@@ -109,6 +125,21 @@ class CommandeServiceTest {
                 List<LignePanier> lignes) {
             throw new SoldeInsuffisantException(
                     "Votre solde est insuffisant pour cette commande.");
+        }
+
+        @Override
+        public List<SuiviCommande> listerSuiviClient(int clientId) {
+            return List.of();
+        }
+
+        @Override
+        public List<SuiviCommande> listerSuiviVendeur(int vendeurId) {
+            return List.of();
+        }
+
+        @Override
+        public boolean expedierCommande(int commandeId, int vendeurId) {
+            return false;
         }
     }
 }

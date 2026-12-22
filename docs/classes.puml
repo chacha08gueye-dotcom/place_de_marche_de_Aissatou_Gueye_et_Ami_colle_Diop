@@ -1,0 +1,72 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Utilisateur {
+  id: int
+  nom: String
+  email: String
+  motDePasseHash: String
+  role: RoleUtilisateur
+}
+class Client extends Utilisateur {
+  solde: BigDecimal
+}
+class Vendeur extends Utilisateur
+class Administrateur extends Utilisateur
+
+class Boutique {
+  id: int
+  nom: String
+  statut: StatutBoutique
+}
+class Produit {
+  id: int
+  nom: String
+  categorie: Categorie
+}
+class Offre {
+  id: int
+  prix: BigDecimal
+  stock: int
+}
+class Panier
+class LignePanier {
+  quantite: int
+}
+class AdresseLivraison
+class Commande {
+  id: int
+  total: BigDecimal
+  statut: String
+}
+class Paiement {
+  mode: String
+  montant: BigDecimal
+  statut: String
+}
+class Commission {
+  taux: BigDecimal
+  montantCommission: BigDecimal
+  montantNet: BigDecimal
+}
+class Expedition {
+  numeroSuivi: String
+  statut: String
+}
+
+Utilisateur "1" -- "0..*" Boutique : possède
+Boutique "1" -- "0..*" Offre
+Produit "1" -- "0..*" Offre
+Client "1" -- "1" Panier
+Panier "1" *-- "0..*" LignePanier
+LignePanier "*" -- "1" Offre
+Client "1" -- "0..*" AdresseLivraison
+Client "1" -- "0..*" Commande
+Commande "1" *-- "1..*" LignePanier
+Commande "*" -- "1" AdresseLivraison
+Commande "1" -- "1" Paiement
+Commande "1" -- "0..*" Commission
+Commande "1" -- "0..*" Expedition
+Vendeur "1" -- "0..*" Commission
+Vendeur "1" -- "0..*" Expedition
+@enduml

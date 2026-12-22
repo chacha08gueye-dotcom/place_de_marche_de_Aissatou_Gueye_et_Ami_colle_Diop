@@ -6,10 +6,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import sn.isep.modele.LignePanier;
+import sn.isep.modele.SuiviCommande;
 import sn.isep.service.SoldeInsuffisantException;
 import sn.isep.service.StockInsuffisantException;
 import sn.isep.util.Connexion;
@@ -79,6 +83,15 @@ public class CommandeDaoJdbc implements CommandeDao {
                     ps.setInt(2, clientId);
                     ps.executeUpdate();
                 }
+                insererPaiement(cn, commandeId, total);
+                insererCommissions(cn, commandeId);
+                insererExpeditions(cn, commandeId);
+                try (PreparedStatement ps = cn.prepareStatement(
+                        "UPDATE commande SET statut = 'PAYEE' "
+                                + "WHERE id = ?")) {
+                    ps.setInt(1, commandeId);
+                    ps.executeUpdate();
+                }
                 cn.commit();
                 return commandeId;
             } catch (SQLException | RuntimeException e) {
@@ -86,6 +99,162 @@ public class CommandeDaoJdbc implements CommandeDao {
                 throw e;
             }
         }
+    }
+
+    @Override
+    public List<SuiviCommande> listerSuiviClient(int clientId)
+            throws SQLException {
+        String sql = "SELECT c.id, c.total, c.statut, "
+                + "COALESCE(p.statut, 'NON_PAYE') AS statut_paiement, "
+                + "CASE WHEN COUNT(e.id) = 0 THEN 'EN_PREPARATION' "
+                + "WHEN SUM(e.statut = 'EXPEDIEE') = COUNT(e.id) "
+                + "THEN 'EXPEDIEE' ELSE 'EN_PREPARATION' END "
+                + "AS statut_expedition, "
+                + "COALESCE(MIN(e.numero_suivi), '') AS numero_suivi, "
+                + "c.date_creation FROM commande c "
+                + "LEFT JOIN paiement p ON p.commande_id = c.id "
+                + "LEFT JOIN expedition e ON e.commande_id = c.id "
+                + "WHERE c.client_id = ? "
+                + "GROUP BY c.id, c.total, c.statut, p.statut, "
+                + "c.date_creation ORDER BY c.date_creation DESC";
+        return executerSuivi(sql, clientId);
+    }
+
+    @Override
+    public List<SuiviCommande> listerSuiviVendeur(int vendeurId)
+            throws SQLException {
+        String sql = "SELECT DISTINCT c.id, c.total, c.statut, "
+                + "COALESCE(p.statut, 'NON_PAYE') AS statut_paiement, "
+                + "e.statut AS statut_expedition, e.numero_suivi, "
+                + "c.date_creation FROM commande c "
+                + "JOIN ligne_commande lc ON lc.commande_id = c.id "
+                + "JOIN offre o ON o.id = lc.offre_id "
+                + "JOIN boutique b ON b.id = o.boutique_id "
+                + "LEFT JOIN paiement p ON p.commande_id = c.id "
+                + "JOIN expedition e ON e.commande_id = c.id "
+                + "AND e.vendeur_id = b.vendeur_id "
+                + "WHERE b.vendeur_id = ? "
+                + "ORDER BY c.date_creation DESC";
+        return executerSuivi(sql, vendeurId);
+    }
+
+    @Override
+    public boolean expedierCommande(int commandeId, int vendeurId)
+            throws SQLException {
+        try (Connection cn = Connexion.obtenirConnexion()) {
+            cn.setAutoCommit(false);
+            try {
+                int miseAJour;
+                try (PreparedStatement ps = cn.prepareStatement(
+                        "UPDATE expedition SET statut = 'EXPEDIEE', "
+                                + "date_expedition = CURRENT_TIMESTAMP "
+                                + "WHERE commande_id = ? AND vendeur_id = ? "
+                                + "AND statut = 'EN_PREPARATION'")) {
+                    ps.setInt(1, commandeId);
+                    ps.setInt(2, vendeurId);
+                    miseAJour = ps.executeUpdate();
+                }
+                if (miseAJour == 0) {
+                    cn.rollback();
+                    return false;
+                }
+                try (PreparedStatement ps = cn.prepareStatement(
+                        "UPDATE commande c SET c.statut = 'EXPEDIEE' "
+                                + "WHERE c.id = ? AND NOT EXISTS ("
+                                + "SELECT 1 FROM expedition e "
+                                + "WHERE e.commande_id = ? "
+                                + "AND e.statut <> 'EXPEDIEE')")) {
+                    ps.setInt(1, commandeId);
+                    ps.setInt(2, commandeId);
+                    ps.executeUpdate();
+                }
+                cn.commit();
+                return true;
+            } catch (SQLException | RuntimeException erreur) {
+                annuler(cn, erreur);
+                throw erreur;
+            }
+        }
+    }
+
+    private void insererPaiement(Connection cn, int commandeId,
+            BigDecimal montant) throws SQLException {
+        try (PreparedStatement ps = cn.prepareStatement(
+                "INSERT INTO paiement "
+                        + "(commande_id, mode, montant, statut) "
+                        + "VALUES (?, 'TEST', ?, 'PAYE')")) {
+            ps.setInt(1, commandeId);
+            ps.setBigDecimal(2, montant);
+            ps.executeUpdate();
+        }
+    }
+
+    private void insererCommissions(Connection cn, int commandeId)
+            throws SQLException {
+        String sql = "INSERT INTO commission "
+                + "(commande_id, vendeur_id, taux, "
+                + "montant_commission, montant_net) "
+                + "SELECT ?, b.vendeur_id, 5.00, "
+                + "SUM(lc.sous_total) * 0.05, "
+                + "SUM(lc.sous_total) * 0.95 "
+                + "FROM ligne_commande lc "
+                + "JOIN offre o ON o.id = lc.offre_id "
+                + "JOIN boutique b ON b.id = o.boutique_id "
+                + "WHERE lc.commande_id = ? "
+                + "GROUP BY b.vendeur_id";
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, commandeId);
+            ps.setInt(2, commandeId);
+            ps.executeUpdate();
+        }
+    }
+
+    private void insererExpeditions(Connection cn, int commandeId)
+            throws SQLException {
+        String sql = "INSERT INTO expedition "
+                + "(commande_id, vendeur_id, statut, numero_suivi) "
+                + "SELECT ?, b.vendeur_id, 'EN_PREPARATION', "
+                + "CONCAT('TRK-', ?, '-', b.vendeur_id) "
+                + "FROM ligne_commande lc "
+                + "JOIN offre o ON o.id = lc.offre_id "
+                + "JOIN boutique b ON b.id = o.boutique_id "
+                + "WHERE lc.commande_id = ? "
+                + "GROUP BY b.vendeur_id";
+        try (PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, commandeId);
+            ps.setInt(2, commandeId);
+            ps.setInt(3, commandeId);
+            ps.executeUpdate();
+        }
+    }
+
+    private List<SuiviCommande> executerSuivi(String sql, int identifiant)
+            throws SQLException {
+        List<SuiviCommande> suivis = new ArrayList<>();
+        try (Connection cn = Connexion.obtenirConnexion();
+                PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, identifiant);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    suivis.add(lireSuivi(rs));
+                }
+            }
+        }
+        return suivis;
+    }
+
+    private SuiviCommande lireSuivi(ResultSet rs) throws SQLException {
+        Timestamp date = rs.getTimestamp("date_creation");
+        LocalDateTime dateCreation = date == null
+                ? LocalDateTime.now() : date.toLocalDateTime();
+        return new SuiviCommande(
+                rs.getInt("id"),
+                rs.getBigDecimal("total"),
+                rs.getString("statut"),
+                rs.getString("statut_paiement"),
+                rs.getString("statut_expedition"),
+                rs.getString("numero_suivi"),
+                dateCreation);
     }
 
     private BigDecimal verrouillerSolde(Connection cn, int clientId)

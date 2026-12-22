@@ -12,6 +12,7 @@ import java.util.concurrent.ExecutionException;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -20,20 +21,26 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingWorker;
 import javax.swing.border.EmptyBorder;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.DefaultListModel;
 import javax.swing.table.DefaultTableModel;
 import sn.isep.dao.BoutiqueDaoJdbc;
 import sn.isep.modele.Boutique;
 import sn.isep.modele.RoleUtilisateur;
+import sn.isep.modele.SuiviCommande;
 import sn.isep.modele.Utilisateur;
 import sn.isep.service.BoutiqueService;
 import sn.isep.service.CompteService;
+import sn.isep.service.SuiviService;
 
 public class EspaceRoleFrame extends JFrame {
     private static final Color VERT = new Color(31, 94, 68);
 
     private final CompteService compteService;
     private final BoutiqueService boutiqueService;
+    private final SuiviService suiviService;
     private final RoleUtilisateur role;
+    private final int utilisateurId;
     private final DefaultTableModel modeleTable = new DefaultTableModel(
             new Object[]{"ID", "Boutique", "Vendeur", "Statut", "Description"},
             0) {
@@ -52,7 +59,9 @@ public class EspaceRoleFrame extends JFrame {
         this.compteService = compteService;
         this.boutiqueService = new BoutiqueService(
                 compteService, new BoutiqueDaoJdbc());
+        this.suiviService = new SuiviService();
         this.role = utilisateur.getRole();
+        this.utilisateurId = utilisateur.getId();
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(760, 500));
@@ -113,6 +122,10 @@ public class EspaceRoleFrame extends JFrame {
             demander.addActionListener(event -> ouvrirFormulaireBoutique());
             boutonsActions.add(demander);
             actions.add(demander);
+            JButton expedier = new JButton("Expédier mes commandes");
+            expedier.addActionListener(event -> ouvrirExpeditions());
+            boutonsActions.add(expedier);
+            actions.add(expedier);
         } else if (role == RoleUtilisateur.ADMIN) {
             JButton valider = new JButton("Valider");
             valider.addActionListener(event -> modifierBoutique(
@@ -131,6 +144,112 @@ public class EspaceRoleFrame extends JFrame {
             actions.add(reactiver);
         }
         return actions;
+    }
+
+    private void ouvrirExpeditions() {
+        JDialog dialogue = new JDialog(this, "Expéditions", true);
+        dialogue.setSize(650, 430);
+        dialogue.setLocationRelativeTo(this);
+        dialogue.setLayout(new BorderLayout(0, 12));
+        dialogue.getRootPane().setBorder(new EmptyBorder(20, 20, 20, 20));
+
+        JLabel titre = new JLabel("Commandes à expédier");
+        titre.setFont(new Font("SansSerif", Font.BOLD, 22));
+        titre.setForeground(VERT);
+        dialogue.add(titre, BorderLayout.NORTH);
+
+        DefaultListModel<SuiviCommande> modele = new DefaultListModel<>();
+        JList<SuiviCommande> liste = new JList<>(modele);
+        liste.setFixedCellHeight(58);
+        liste.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public java.awt.Component getListCellRendererComponent(
+                    JList<?> liste, Object valeur, int index,
+                    boolean selectionne, boolean focus) {
+                JLabel composant = (JLabel) super.getListCellRendererComponent(
+                        liste, valeur, index, selectionne, focus);
+                if (valeur instanceof SuiviCommande suivi) {
+                    composant.setText("<html><b>Commande n°"
+                            + suivi.getId() + "</b> · "
+                            + suivi.getStatutExpedition()
+                            + "<br>Suivi : " + suivi.getNumeroSuivi()
+                            + "</html>");
+                }
+                return composant;
+            }
+        });
+        dialogue.add(new JScrollPane(liste), BorderLayout.CENTER);
+
+        JLabel statut = new JLabel("Chargement…");
+        JButton marquer = new JButton("Marquer expédiée");
+        marquer.addActionListener(event -> {
+            SuiviCommande suivi = liste.getSelectedValue();
+            if (suivi == null) {
+                statut.setText("Sélectionnez une commande.");
+                return;
+            }
+            marquer.setEnabled(false);
+            new SwingWorker<Boolean, Void>() {
+                @Override
+                protected Boolean doInBackground() throws SQLException {
+                    return suiviService.expedier(
+                            suivi.getId(), utilisateurId);
+                }
+
+                @Override
+                protected void done() {
+                    marquer.setEnabled(true);
+                    try {
+                        statut.setText(get()
+                                ? "Commande expédiée."
+                                : "Cette commande est déjà expédiée.");
+                        chargerExpeditions(modele, statut);
+                    } catch (InterruptedException erreur) {
+                        Thread.currentThread().interrupt();
+                        statut.setText("Opération interrompue.");
+                    } catch (ExecutionException erreur) {
+                        statut.setText("Impossible d'expédier la commande.");
+                    }
+                }
+            }.execute();
+        });
+
+        JPanel bas = new JPanel(new BorderLayout(12, 0));
+        bas.add(statut, BorderLayout.CENTER);
+        bas.add(marquer, BorderLayout.EAST);
+        dialogue.add(bas, BorderLayout.SOUTH);
+        chargerExpeditions(modele, statut);
+        dialogue.setVisible(true);
+    }
+
+    private void chargerExpeditions(
+            DefaultListModel<SuiviCommande> modele, JLabel statut) {
+        new SwingWorker<List<SuiviCommande>, Void>() {
+            @Override
+            protected List<SuiviCommande> doInBackground()
+                    throws SQLException {
+                return suiviService.listerPourVendeur(utilisateurId);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    List<SuiviCommande> suivis = get();
+                    modele.clear();
+                    for (SuiviCommande suivi : suivis) {
+                        modele.addElement(suivi);
+                    }
+                    statut.setText(suivis.isEmpty()
+                            ? "Aucune commande." : suivis.size()
+                                    + " commande(s) trouvée(s).");
+                } catch (InterruptedException erreur) {
+                    Thread.currentThread().interrupt();
+                    statut.setText("Chargement interrompu.");
+                } catch (ExecutionException erreur) {
+                    statut.setText("Impossible de charger les commandes.");
+                }
+            }
+        }.execute();
     }
 
     private JPanel creerPied() {

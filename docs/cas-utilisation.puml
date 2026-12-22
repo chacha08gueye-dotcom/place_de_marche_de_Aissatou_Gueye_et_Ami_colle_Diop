@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+actor Visiteur
+actor Client
+actor Vendeur
+actor Administrateur
+
+rectangle "Place de marché" {
+  usecase "Consulter le catalogue" as UC1
+  usecase "Rechercher / filtrer" as UC2
+  usecase "Créer un compte" as UC3
+  usecase "Passer une commande" as UC4
+  usecase "Payer la commande" as UC5
+  usecase "Gérer les adresses" as UC6
+  usecase "Ouvrir une boutique" as UC7
+  usecase "Valider / suspendre une boutique" as UC8
+  usecase "Expédier une commande" as UC9
+  usecase "Suivre une commande" as UC10
+}
+
+Visiteur --> UC1
+Visiteur --> UC2
+Visiteur --> UC3
+Client --> UC1
+Client --> UC2
+Client --> UC4
+Client --> UC5
+Client --> UC6
+Vendeur --> UC7
+Vendeur --> UC9
+Administrateur --> UC8
+Client --> UC10
+UC4 ..> UC6 : <<include>>
+UC5 ..> UC4 : <<include>>
+UC9 ..> UC5 : <<include>>
+UC10 ..> UC5 : <<include>>
+@enduml

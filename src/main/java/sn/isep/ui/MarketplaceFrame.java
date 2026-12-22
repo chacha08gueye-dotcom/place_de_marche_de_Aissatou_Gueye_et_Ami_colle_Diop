@@ -55,6 +55,7 @@ import sn.isep.modele.LignePanier;
 import sn.isep.modele.Offre;
 import sn.isep.modele.Panier;
 import sn.isep.modele.Produit;
+import sn.isep.modele.SuiviCommande;
 import sn.isep.modele.Vendeur;
 import sn.isep.service.AdresseLivraisonService;
 import sn.isep.service.CommandeService;
@@ -62,6 +63,7 @@ import sn.isep.service.CompteService;
 import sn.isep.service.ClientService;
 import sn.isep.service.SoldeInsuffisantException;
 import sn.isep.service.StockInsuffisantException;
+import sn.isep.service.SuiviService;
 
 public class MarketplaceFrame extends JFrame {
     private static final Color GREEN = new Color(31, 94, 68);
@@ -77,6 +79,7 @@ public class MarketplaceFrame extends JFrame {
     private final CompteService compteService;
     private final AdresseLivraisonService adresseLivraisonService;
     private final CommandeService commandeService;
+    private final SuiviService suiviService;
     private final JPanel grilleProduits = new JPanel(new GridLayout(0, 3, 16, 16));
     private final Map<String, JButton> boutonsCategorie = new LinkedHashMap<>();
     private final Map<Integer, JLabel> labelsStock = new LinkedHashMap<>();
@@ -103,6 +106,8 @@ public class MarketplaceFrame extends JFrame {
                 ? new AdresseLivraisonService() : null;
         this.commandeService = this.client.getId() > 0
                 ? new CommandeService() : null;
+        this.suiviService = this.client.getId() > 0
+                ? new SuiviService() : null;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(980, 650));
         setSize(1280, 820);
@@ -294,6 +299,11 @@ public class MarketplaceFrame extends JFrame {
             adresses.addActionListener(event -> ouvrirAdresses());
             actions.add(adresses);
         }
+        if (suiviService != null) {
+            JButton suivi = new JButton("Suivi");
+            suivi.addActionListener(event -> ouvrirSuivi());
+            actions.add(suivi);
+        }
         if (compteService != null) {
             JButton deconnexion = new JButton("Déconnexion");
             deconnexion.addActionListener(event -> deconnecter());
@@ -303,6 +313,75 @@ public class MarketplaceFrame extends JFrame {
         entete.add(actions, BorderLayout.EAST);
         actualiserCompteurPanier();
         return entete;
+    }
+
+    private void ouvrirSuivi() {
+        JDialog dialogue = new JDialog(this, "Suivi de mes commandes", true);
+        dialogue.setSize(700, 450);
+        dialogue.setLocationRelativeTo(this);
+        dialogue.setLayout(new BorderLayout(0, 12));
+        dialogue.getRootPane().setBorder(new EmptyBorder(20, 20, 20, 20));
+
+        JLabel titre = new JLabel("Suivi de mes commandes");
+        titre.setFont(new Font("SansSerif", Font.BOLD, 22));
+        titre.setForeground(TEXT);
+        dialogue.add(titre, BorderLayout.NORTH);
+
+        DefaultListModel<SuiviCommande> modele = new DefaultListModel<>();
+        JList<SuiviCommande> liste = new JList<>(modele);
+        liste.setFixedCellHeight(62);
+        liste.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public java.awt.Component getListCellRendererComponent(
+                    JList<?> liste, Object valeur, int index,
+                    boolean selectionne, boolean focus) {
+                JLabel composant = (JLabel) super.getListCellRendererComponent(
+                        liste, valeur, index, selectionne, focus);
+                if (valeur instanceof SuiviCommande suivi) {
+                    composant.setText("<html><b>Commande n°"
+                            + suivi.getId() + "</b> · "
+                            + suivi.getStatutCommande()
+                            + "<br>Paiement : " + suivi.getStatutPaiement()
+                            + " · Expédition : "
+                            + suivi.getStatutExpedition()
+                            + " · Suivi : " + suivi.getNumeroSuivi()
+                            + "</html>");
+                }
+                return composant;
+            }
+        });
+        dialogue.add(new JScrollPane(liste), BorderLayout.CENTER);
+
+        JLabel message = new JLabel("Chargement…");
+        message.setForeground(MUTED);
+        dialogue.add(message, BorderLayout.SOUTH);
+
+        new SwingWorker<List<SuiviCommande>, Void>() {
+            @Override
+            protected List<SuiviCommande> doInBackground() throws Exception {
+                return suiviService.listerPourClient(client.getId());
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    List<SuiviCommande> suivis = get();
+                    modele.clear();
+                    for (SuiviCommande suivi : suivis) {
+                        modele.addElement(suivi);
+                    }
+                    message.setText(suivis.isEmpty()
+                            ? "Aucune commande." : suivis.size()
+                                    + " commande(s) trouvée(s).");
+                } catch (InterruptedException erreur) {
+                    Thread.currentThread().interrupt();
+                    message.setText("Chargement interrompu.");
+                } catch (java.util.concurrent.ExecutionException erreur) {
+                    message.setText("Impossible de charger le suivi.");
+                }
+            }
+        }.execute();
+        dialogue.setVisible(true);
     }
 
     private void ouvrirAdresses() {

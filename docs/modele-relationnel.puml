@@ -1,0 +1,85 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity utilisateur {
+  * id : INT <<PK>>
+  --
+  nom : VARCHAR
+  email : VARCHAR <<UQ>>
+  mot_de_passe : VARCHAR
+  solde : DECIMAL
+  role : ENUM
+}
+entity boutique {
+  * id : INT <<PK>>
+  --
+  vendeur_id : INT <<FK>>
+  nom : VARCHAR
+  statut : ENUM
+}
+entity offre {
+  * id : INT <<PK>>
+  --
+  prix : DECIMAL
+  stock : INT
+}
+entity adresse_livraison {
+  * id : INT <<PK>>
+  --
+  client_id : INT <<FK>>
+  libelle : VARCHAR
+  par_defaut : BOOLEAN
+}
+entity commande {
+  * id : INT <<PK>>
+  --
+  client_id : INT <<FK>>
+  adresse_id : INT <<FK>>
+  total : DECIMAL
+  date_creation : TIMESTAMP
+}
+entity ligne_commande {
+  * id : INT <<PK>>
+  --
+  commande_id : INT <<FK>>
+  offre_id : INT <<FK>>
+  prix_unitaire : DECIMAL
+  quantite : INT
+}
+entity paiement {
+  * id : INT <<PK>>
+  --
+  commande_id : INT <<FK,UQ>>
+  montant : DECIMAL
+  statut : ENUM
+}
+entity commission {
+  * id : INT <<PK>>
+  --
+  commande_id : INT <<FK>>
+  vendeur_id : INT <<FK>>
+  montant_commission : DECIMAL
+  montant_net : DECIMAL
+}
+entity expedition {
+  * id : INT <<PK>>
+  --
+  commande_id : INT <<FK>>
+  vendeur_id : INT <<FK>>
+  statut : ENUM
+  numero_suivi : VARCHAR
+}
+
+utilisateur ||--o{ boutique
+utilisateur ||--o{ adresse_livraison
+utilisateur ||--o{ commande
+adresse_livraison ||--o{ commande
+commande ||--|{ ligne_commande
+offre ||--o{ ligne_commande
+commande ||--|| paiement
+commande ||--o{ commission
+commande ||--o{ expedition
+utilisateur ||--o{ commission
+utilisateur ||--o{ expedition
+@enduml
