@@ -53,6 +53,12 @@ class Expedition {
   numeroSuivi: String
   statut: String
 }
+class ReleveVendeur {
+  commandeId: int
+  ventes: BigDecimal
+  commission: BigDecimal
+  net: BigDecimal
+}
 
 Utilisateur "1" -- "0..*" Boutique : possède
 Boutique "1" -- "0..*" Offre
@@ -69,4 +75,5 @@ Commande "1" -- "0..*" Commission
 Commande "1" -- "0..*" Expedition
 Vendeur "1" -- "0..*" Commission
 Vendeur "1" -- "0..*" Expedition
+Vendeur "1" -- "0..*" ReleveVendeur
 @enduml

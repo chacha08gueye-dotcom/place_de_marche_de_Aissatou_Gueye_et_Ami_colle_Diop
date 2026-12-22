@@ -12,6 +12,7 @@ import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.print.PrinterException;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.math.BigDecimal;
@@ -61,6 +62,7 @@ import sn.isep.service.AdresseLivraisonService;
 import sn.isep.service.CommandeService;
 import sn.isep.service.CompteService;
 import sn.isep.service.ClientService;
+import sn.isep.service.DocumentService;
 import sn.isep.service.SoldeInsuffisantException;
 import sn.isep.service.StockInsuffisantException;
 import sn.isep.service.SuiviService;
@@ -80,6 +82,7 @@ public class MarketplaceFrame extends JFrame {
     private final AdresseLivraisonService adresseLivraisonService;
     private final CommandeService commandeService;
     private final SuiviService suiviService;
+    private final DocumentService documentService;
     private final JPanel grilleProduits = new JPanel(new GridLayout(0, 3, 16, 16));
     private final Map<String, JButton> boutonsCategorie = new LinkedHashMap<>();
     private final Map<Integer, JLabel> labelsStock = new LinkedHashMap<>();
@@ -108,6 +111,7 @@ public class MarketplaceFrame extends JFrame {
                 ? new CommandeService() : null;
         this.suiviService = this.client.getId() > 0
                 ? new SuiviService() : null;
+        this.documentService = new DocumentService();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(980, 650));
         setSize(1280, 820);
@@ -1204,6 +1208,17 @@ public class MarketplaceFrame extends JFrame {
                             "Commande n°" + commandeId + " enregistrée.",
                             "Commande confirmée",
                             JOptionPane.INFORMATION_MESSAGE);
+                    if (JOptionPane.showConfirmDialog(dialogue,
+                            "Imprimer la facture de cette commande ?",
+                            "Facture", JOptionPane.YES_NO_OPTION,
+                            JOptionPane.QUESTION_MESSAGE)
+                            == JOptionPane.YES_OPTION) {
+                        documentService.imprimer(
+                                documentService.creerFacture(
+                                        commandeId, client, adresse,
+                                        lignesCommande, totalCommande),
+                                "Facture commande n°" + commandeId);
+                    }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                     commander.setEnabled(true);
@@ -1211,6 +1226,8 @@ public class MarketplaceFrame extends JFrame {
                 } catch (java.util.concurrent.ExecutionException e) {
                     commander.setEnabled(true);
                     afficherErreurCommande(e.getCause(), dialogue);
+                } catch (PrinterException e) {
+                    afficherErreurCommande(e, dialogue);
                 }
             }
         }.execute();

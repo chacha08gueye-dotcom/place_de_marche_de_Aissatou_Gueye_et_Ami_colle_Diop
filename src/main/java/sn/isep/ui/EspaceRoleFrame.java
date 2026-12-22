@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.print.PrinterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,10 +28,12 @@ import javax.swing.table.DefaultTableModel;
 import sn.isep.dao.BoutiqueDaoJdbc;
 import sn.isep.modele.Boutique;
 import sn.isep.modele.RoleUtilisateur;
+import sn.isep.modele.ReleveVendeur;
 import sn.isep.modele.SuiviCommande;
 import sn.isep.modele.Utilisateur;
 import sn.isep.service.BoutiqueService;
 import sn.isep.service.CompteService;
+import sn.isep.service.DocumentService;
 import sn.isep.service.SuiviService;
 
 public class EspaceRoleFrame extends JFrame {
@@ -39,8 +42,10 @@ public class EspaceRoleFrame extends JFrame {
     private final CompteService compteService;
     private final BoutiqueService boutiqueService;
     private final SuiviService suiviService;
+    private final DocumentService documentService;
     private final RoleUtilisateur role;
     private final int utilisateurId;
+    private final String utilisateurNom;
     private final DefaultTableModel modeleTable = new DefaultTableModel(
             new Object[]{"ID", "Boutique", "Vendeur", "Statut", "Description"},
             0) {
@@ -60,8 +65,10 @@ public class EspaceRoleFrame extends JFrame {
         this.boutiqueService = new BoutiqueService(
                 compteService, new BoutiqueDaoJdbc());
         this.suiviService = new SuiviService();
+        this.documentService = new DocumentService();
         this.role = utilisateur.getRole();
         this.utilisateurId = utilisateur.getId();
+        this.utilisateurNom = utilisateur.getNom();
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(760, 500));
@@ -126,6 +133,10 @@ public class EspaceRoleFrame extends JFrame {
             expedier.addActionListener(event -> ouvrirExpeditions());
             boutonsActions.add(expedier);
             actions.add(expedier);
+            JButton releve = new JButton("Imprimer le relevé");
+            releve.addActionListener(event -> imprimerReleve());
+            boutonsActions.add(releve);
+            actions.add(releve);
         } else if (role == RoleUtilisateur.ADMIN) {
             JButton valider = new JButton("Valider");
             valider.addActionListener(event -> modifierBoutique(
@@ -144,6 +155,40 @@ public class EspaceRoleFrame extends JFrame {
             actions.add(reactiver);
         }
         return actions;
+    }
+
+    private void imprimerReleve() {
+        modifierBoutonActif(true);
+        message.setText("Préparation du relevé…");
+        new SwingWorker<List<ReleveVendeur>, Void>() {
+            @Override
+            protected List<ReleveVendeur> doInBackground()
+                    throws SQLException {
+                return suiviService.listerReleveVendeur(utilisateurId);
+            }
+
+            @Override
+            protected void done() {
+                modifierBoutonActif(false);
+                try {
+                    List<ReleveVendeur> lignes = get();
+                    documentService.imprimer(
+                            documentService.creerReleve(
+                                    utilisateurNom, lignes),
+                            "Relevé vendeur");
+                    message.setText(lignes.isEmpty()
+                            ? "Aucun mouvement à imprimer."
+                            : "Relevé préparé.");
+                } catch (InterruptedException erreur) {
+                    Thread.currentThread().interrupt();
+                    message.setText("Préparation interrompue.");
+                } catch (ExecutionException erreur) {
+                    message.setText("Impossible de charger le relevé.");
+                } catch (PrinterException erreur) {
+                    message.setText("Impossible d'imprimer le relevé.");
+                }
+            }
+        }.execute();
     }
 
     private void ouvrirExpeditions() {

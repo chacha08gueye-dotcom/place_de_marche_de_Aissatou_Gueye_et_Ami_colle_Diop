@@ -18,6 +18,7 @@ import sn.isep.modele.LignePanier;
 import sn.isep.modele.Offre;
 import sn.isep.modele.Panier;
 import sn.isep.modele.Produit;
+import sn.isep.modele.ReleveVendeur;
 import sn.isep.modele.SuiviCommande;
 import sn.isep.modele.Vendeur;
 
@@ -117,6 +118,11 @@ class CommandeServiceTest {
         public boolean expedierCommande(int commandeId, int vendeurId) {
             return false;
         }
+
+        @Override
+        public List<ReleveVendeur> listerReleveVendeur(int vendeurId) {
+            return List.of();
+        }
     }
 
     private static class CommandeDaoSoldeInsuffisant implements CommandeDao {
@@ -140,6 +146,11 @@ class CommandeServiceTest {
         @Override
         public boolean expedierCommande(int commandeId, int vendeurId) {
             return false;
+        }
+
+        @Override
+        public List<ReleveVendeur> listerReleveVendeur(int vendeurId) {
+            return List.of();
         }
     }
 }

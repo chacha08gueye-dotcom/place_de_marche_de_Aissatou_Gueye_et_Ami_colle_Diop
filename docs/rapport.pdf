@@ -228,15 +228,16 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >>  >> /Contents 31 0 R >>
 endobj
 31 0 obj
-<< /Length 649 >>
+<< /Length 714 >>
 stream
 BT /F1 18 Tf 50 790 Td (4. Realisation - impressions) Tj ET
 0.12 0.37 0.27 rg 50 770 495 2 re f
-BT /F1 11 Tf 50 735 Td (La structure est preparee pour une facture et un releve vendeur.) Tj ET
-BT /F1 11 Tf 50 706 Td (Les documents peuvent etre produits avec javax.print.) Tj ET
-BT /F1 11 Tf 50 677 Td (Une facture contient numero, date, client, lignes, total et paiement.) Tj ET
-BT /F1 11 Tf 50 648 Td (Un releve vendeur contient les ventes, commissions et montant net.) Tj ET
-BT /F1 11 Tf 50 619 Td (La validation finale de l'impression doit etre faite sur l'imprimante cible.) Tj ET
+BT /F1 11 Tf 50 735 Td (La facture est proposee apres confirmation d'une commande.) Tj ET
+BT /F1 11 Tf 50 706 Td (Elle contient numero, date, client, adresse, lignes, total et paiement test.) Tj ET
+BT /F1 11 Tf 50 677 Td (Le vendeur imprime un releve charge depuis la table commission.) Tj ET
+BT /F1 11 Tf 50 648 Td (Le releve contient ventes, commission 5 % et montant net.) Tj ET
+BT /F1 11 Tf 50 619 Td (PrinterJob ouvre la boite d'impression de l'OS.) Tj ET
+BT /F1 11 Tf 50 590 Td (La validation finale doit etre faite sur l'imprimante cible.) Tj ET
 BT /F1 8 Tf 50 30 Td (Place de marche - Rapport de projet) Tj ET
 endstream
 endobj
@@ -613,52 +614,52 @@ endobj
 xref
 0 45
 0000000000 65535 f 
-0000000015 00000 n 
-0000000064 00000 n 
-0000000253 00000 n 
-0000000323 00000 n 
-0000000450 00000 n 
-0000000912 00000 n 
-0000001039 00000 n 
-0000001618 00000 n 
-0000001745 00000 n 
-0000002359 00000 n 
-0000002488 00000 n 
-0000003152 00000 n 
-0000003281 00000 n 
-0000003979 00000 n 
-0000004108 00000 n 
-0000004752 00000 n 
-0000004881 00000 n 
-0000005557 00000 n 
-0000005686 00000 n 
-0000006434 00000 n 
-0000006563 00000 n 
-0000007198 00000 n 
-0000007327 00000 n 
-0000008132 00000 n 
-0000008261 00000 n 
-0000008898 00000 n 
-0000009027 00000 n 
-0000009715 00000 n 
-0000009870 00000 n 
-0000010776 00000 n 
-0000010905 00000 n 
-0000011605 00000 n 
-0000011734 00000 n 
-0000012580 00000 n 
-0000012709 00000 n 
-0000013344 00000 n 
-0000013473 00000 n 
-0000014117 00000 n 
-0000014246 00000 n 
-0000014892 00000 n 
-0000015021 00000 n 
-0000015910 00000 n 
-0000016039 00000 n 
-0000016819 00000 n 
+0000000015 00000 n
+0000000064 00000 n
+0000000253 00000 n
+0000000323 00000 n
+0000000450 00000 n
+0000000912 00000 n
+0000001039 00000 n
+0000001618 00000 n
+0000001745 00000 n
+0000002359 00000 n
+0000002488 00000 n
+0000003152 00000 n
+0000003281 00000 n
+0000003979 00000 n
+0000004108 00000 n
+0000004752 00000 n
+0000004881 00000 n
+0000005557 00000 n
+0000005686 00000 n
+0000006434 00000 n
+0000006563 00000 n
+0000007198 00000 n
+0000007327 00000 n
+0000008132 00000 n
+0000008261 00000 n
+0000008898 00000 n
+0000009027 00000 n
+0000009715 00000 n
+0000009870 00000 n
+0000010776 00000 n
+0000010905 00000 n
+0000011670 00000 n
+0000011799 00000 n
+0000012645 00000 n
+0000012774 00000 n
+0000013409 00000 n
+0000013538 00000 n
+0000014182 00000 n
+0000014311 00000 n
+0000014957 00000 n
+0000015086 00000 n
+0000015975 00000 n
+0000016104 00000 n
+0000016884 00000 n
 trailer
 << /Size 45 /Root 1 0 R >>
 startxref
-40078
+40143
 %%EOF

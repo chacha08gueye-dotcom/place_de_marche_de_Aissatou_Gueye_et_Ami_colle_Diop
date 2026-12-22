@@ -118,11 +118,12 @@ PAGES = [
       "Espace vendeur : liste des commandes et action d expedition.",
       "Capture commentée : la barre de recherche filtre les cartes, le panier affiche le total."]),
     ("4. Realisation - impressions",
-     ["La structure est preparee pour une facture et un releve vendeur.",
-      "Les documents peuvent etre produits avec javax.print.",
-      "Une facture contient numero, date, client, lignes, total et paiement.",
-      "Un releve vendeur contient les ventes, commissions et montant net.",
-      "La validation finale de l'impression doit etre faite sur l'imprimante cible."]),
+     ["La facture est proposee apres confirmation d'une commande.",
+      "Elle contient numero, date, client, adresse, lignes, total et paiement test.",
+      "Le vendeur imprime un releve charge depuis la table commission.",
+      "Le releve contient ventes, commission 5 % et montant net.",
+      "PrinterJob ouvre la boite d'impression de l'OS.",
+      "La validation finale doit etre faite sur l'imprimante cible."]),
     ("4. Realisation - extraits de code",
      ["cn.setAutoCommit(false);",
       "SELECT solde ... WHERE id = ? AND role = 'CLIENT' FOR UPDATE",
@@ -245,7 +246,7 @@ def construire_pdf():
     pdf.extend(f"xref\n0 {max(objets) + 1}\n".encode())
     pdf.extend(b"0000000000 65535 f \n")
     for numero in range(1, max(objets) + 1):
-        pdf.extend(f"{offsets.get(numero, 0):010d} 00000 n \n".encode())
+        pdf.extend(f"{offsets.get(numero, 0):010d} 00000 n\n".encode())
     pdf.extend(
         f"trailer\n<< /Size {max(objets) + 1} /Root 1 0 R >>\n"
         f"startxref\n{xref}\n%%EOF\n".encode())

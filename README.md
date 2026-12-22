@@ -61,6 +61,12 @@ java -jar target/place-de-marche-1.0-SNAPSHOT.jar
 
 Le JAR doit être lancé depuis un répertoire contenant `config.properties`.
 
+## Documents imprimés
+
+- Après une commande confirmée, le client peut imprimer une facture contenant les lignes, le total, l'adresse et le mode de paiement test.
+- Dans l'espace vendeur, le bouton « Imprimer le relevé » produit un relevé de ventes, commissions et montants nets.
+- La boîte de dialogue d'impression Windows/Linux/macOS est utilisée par `java.awt.print.PrinterJob`.
+
 ## Déploiement hors poste de développement
 
 Le script `deploy.sh` crée la base, charge les données, crée un utilisateur MySQL dédié aux droits limités, copie le JAR et lance l'application.
@@ -106,6 +112,7 @@ Les commits sont visibles dans `git log --all --decorate --graph`. Les deux aute
 - `src/main/java/sn/isep/ui` : interfaces Swing
 - `src/main/java/sn/isep/util` : configuration, pool JDBC et hachage
 - `src/main/java/sn/isep/modele/SuiviCommande.java` : état de suivi client/vendeur
+- `src/main/java/sn/isep/service/DocumentService.java` : facture et relevé imprimables
 - `src/main/schema.sql` : création de la base
 - `src/main/data.sql` : données de démonstration
 - `docs/` : UML, modèle relationnel, rapport de performance et rapport PDF

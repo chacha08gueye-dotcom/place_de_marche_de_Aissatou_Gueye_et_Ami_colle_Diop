@@ -6,6 +6,7 @@ import java.util.Objects;
 import sn.isep.dao.CommandeDao;
 import sn.isep.dao.CommandeDaoJdbc;
 import sn.isep.modele.SuiviCommande;
+import sn.isep.modele.ReleveVendeur;
 
 public class SuiviService {
     private final CommandeDao commandeDao;
@@ -35,6 +36,12 @@ public class SuiviService {
         verifierIdentifiant(commandeId, "commande");
         verifierIdentifiant(vendeurId, "vendeur");
         return commandeDao.expedierCommande(commandeId, vendeurId);
+    }
+
+    public List<ReleveVendeur> listerReleveVendeur(int vendeurId)
+            throws SQLException {
+        verifierIdentifiant(vendeurId, "vendeur");
+        return commandeDao.listerReleveVendeur(vendeurId);
     }
 
     private void verifierIdentifiant(int identifiant, String type) {

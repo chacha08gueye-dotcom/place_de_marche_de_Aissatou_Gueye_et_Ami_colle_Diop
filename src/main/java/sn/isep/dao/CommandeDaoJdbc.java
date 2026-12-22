@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import sn.isep.modele.LignePanier;
+import sn.isep.modele.ReleveVendeur;
 import sn.isep.modele.SuiviCommande;
 import sn.isep.service.SoldeInsuffisantException;
 import sn.isep.service.StockInsuffisantException;
@@ -175,6 +176,37 @@ public class CommandeDaoJdbc implements CommandeDao {
                 throw erreur;
             }
         }
+    }
+
+    @Override
+    public List<ReleveVendeur> listerReleveVendeur(int vendeurId)
+            throws SQLException {
+        String sql = "SELECT c.id AS commande_id, c.date_creation, "
+                + "co.montant_commission + co.montant_net AS ventes, "
+                + "co.montant_commission, co.montant_net "
+                + "FROM commission co "
+                + "JOIN commande c ON c.id = co.commande_id "
+                + "WHERE co.vendeur_id = ? "
+                + "ORDER BY c.date_creation DESC";
+        List<ReleveVendeur> releve = new ArrayList<>();
+        try (Connection cn = Connexion.obtenirConnexion();
+                PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, vendeurId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Timestamp date = rs.getTimestamp("date_creation");
+                    releve.add(new ReleveVendeur(
+                            rs.getInt("commande_id"),
+                            date == null
+                                    ? LocalDateTime.now()
+                                    : date.toLocalDateTime(),
+                            rs.getBigDecimal("ventes"),
+                            rs.getBigDecimal("montant_commission"),
+                            rs.getBigDecimal("montant_net")));
+                }
+            }
+        }
+        return releve;
     }
 
     private void insererPaiement(Connection cn, int commandeId,

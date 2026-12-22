@@ -11,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import sn.isep.dao.CommandeDao;
 import sn.isep.modele.LignePanier;
+import sn.isep.modele.ReleveVendeur;
 import sn.isep.modele.SuiviCommande;
 
 class SuiviServiceTest {
@@ -68,6 +69,11 @@ class SuiviServiceTest {
             this.commandeId = commandeId;
             this.vendeurId = vendeurId;
             return true;
+        }
+
+        @Override
+        public List<ReleveVendeur> listerReleveVendeur(int vendeurId) {
+            return List.of();
         }
     }
 }
